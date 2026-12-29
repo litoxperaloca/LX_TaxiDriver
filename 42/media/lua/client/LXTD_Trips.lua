@@ -194,8 +194,8 @@ function Trips.canCall(player)
     return true
 end
 
-function Trips.call(player, walkie)
-    if walkie then walkie:getDeviceData():playSoundSend("RadioButton", false) end
+function Trips.call(player, radio)
+    LXTD.radioSound(radio, player, "RadioButton")
     local ok, reason = Trips.canCall(player)
     if not ok then return say(player, reason) end
     if Trips.ownedBy(player) then return end
@@ -218,7 +218,7 @@ function Trips.call(player, walkie)
     after(1.2, function()
         if trip.state ~= "coming" then return end
         local left = lxtd_left(id)
-        if walkie then walkie:getDeviceData():playSoundSend("RadioTalk", false) end
+        LXTD.radioSound(radio, player, "RadioTalk")
         say(player, text("coming", trip.street, LXTD.distance(left), LXTD.duration(LXTD.seconds(left) + 4)), 10)
         showArrow(trip)
     end)

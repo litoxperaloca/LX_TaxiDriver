@@ -27,7 +27,7 @@ LXTD.cfg = {
     minDistance = 250,  -- de donde sale el taxi, en tiles de calle
     maxDistance = 600,
     wait = 120,         -- segundos que espera
-    needPower = true,   -- el walkie tiene que estar prendido
+    needPower = true,   -- la radio tiene que estar prendida
     hop = true,         -- salta los cortes de calle que no puede esquivar
 }
 
@@ -70,15 +70,59 @@ function LXTD.players()
     return list
 end
 
-function LXTD.isWalkie(item)
-    if not item or not instanceof(item, "Radio") then return false end
-    local device = item:getDeviceData()
-    return device ~= nil and device:getIsTwoWay() and device:getIsPortable() and not device:getIsTelevision()
+-- Piezas sueltas: son un transmisor o un receptor, pero no se prenden ni llevan pila.
+local PARTS = { ["Base.RadioTransmitter"] = true, ["Base.RadioReceiver"] = true }
+
+-- Una radio soltada en el piso es dos cosas: el item y un IsoRadio, que es el que se prende.
+local function placed(item)
+    local worldItem = item:getWorldItem()
+    local square = worldItem and worldItem:getSquare()
+    if not square then return item end
+    local objects = square:getObjects()
+    for i = 0, objects:size() - 1 do
+        local object = objects:get(i)
+        if instanceof(object, "IsoRadio") and object:getModData().RadioItemID == item:getID() then return object end
+    end
+    return item
 end
 
-function LXTD.walkieWorks(item)
-    local device = item:getDeviceData()
-    return not LXTD.cfg.needPower or (device:getIsTurnedOn() and device:getPower() > 0)
+-- El aparato de un walkie, una radio comun, una de radioaficionado o una militar, en un inventario o en el
+-- mundo. Las teles y el reproductor de CD usan la misma clase, pero no son radios.
+local function deviceOf(source)
+    local device
+    if instanceof(source, "Radio") then
+        device = placed(source):getDeviceData()
+    elseif instanceof(source, "IsoRadio") then
+        device = source:getDeviceData()
+    end
+    if device and not device:getIsTelevision() and not device:isNoTransmit() then return device end
+end
+
+function LXTD.isRadio(source)
+    return deviceOf(source) ~= nil or (instanceof(source, "InventoryItem") and PARTS[source:getFullType()] == true)
+end
+
+-- Por que no se puede llamar con esa radio (clave del texto), o nil si anda.
+function LXTD.radioProblem(source)
+    local device = LXTD.cfg.needPower and deviceOf(source)
+    if not device then return nil end
+    -- las que se enchufan no gastan pila: sin corriente, el juego las apaga
+    if device:getIsTurnedOn() and (not device:getIsBatteryPowered() or device:getPower() > 0) then return nil end
+    if instanceof(source, "Radio") and not source:getWorldItem() and not device:getIsPortable() then return "radio_place" end
+    return "radio_off"
+end
+
+-- De varias radios, la primera que anda; si no anda ninguna, la primera.
+function LXTD.bestRadio(sources)
+    for _, source in ipairs(sources) do
+        if not LXTD.radioProblem(source) then return source end
+    end
+    return sources[1]
+end
+
+function LXTD.radioSound(source, player, sound)
+    local device = deviceOf(source)
+    if device then device:playSoundSend(sound, false) else player:playSoundLocal(sound) end
 end
 
 return LXTD

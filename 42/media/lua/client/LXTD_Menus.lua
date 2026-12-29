@@ -1,6 +1,7 @@
 --[[
     LX_TaxiDriver - menus. Todos se abren para el jugador que los pidio y andan con mando:
-      - clic derecho (o el boton de menu del inventario) sobre un walkie: llamar, ver cuanto falta, cancelar, elegir destino
+      - clic derecho (o el boton de menu del inventario) sobre una radio, en un inventario o en el mundo: llamar, ver
+        cuanto falta, cancelar, elegir destino
       - menu circular del vehiculo (V, o cruceta arriba): subir, elegir destino, parar
       - clic derecho en el mundo: subir, elegir destino, parar
 ]]
@@ -82,25 +83,27 @@ function Menus.openDestinations(player)
     end
 end
 
--- ---------------------------------------------------------------- walkie
+-- ---------------------------------------------------------------- radio
 
-local function onWalkieMenu(num, context, items)
-    local player = getSpecificPlayer(num)
-    if not player or player:isDead() then return end
-    local walkie
-    for _, item in ipairs(ISInventoryPane.getActualItems(items)) do
-        if LXTD.isWalkie(item) then walkie = item break end
+-- Camina hasta una radio del mundo y llama desde ahi.
+function Menus.walkAndCall(player, radio, square)
+    local function call()
+        local problem = LXTD.radioProblem(radio)
+        if problem then LXTD.Voice.say(player, text(problem)) else Trips.call(player, radio) end
     end
-    if not walkie then return end
+    local dx = math.abs(square:getX() + 0.5 - player:getX())
+    local dy = math.abs(square:getY() + 0.5 - player:getY())
+    if dx <= 1.6 and dy <= 1.6 and player:getSquare():canReachTo(square) then return call() end
+    local spot = AdjacentFreeTileFinder.Find(square, player)
+    if not spot then return LXTD.Voice.say(player, text("radio_far")) end
+    local walk = ISWalkToTimedAction:new(player, spot)
+    walk:setOnComplete(call)
+    ISTimedActionQueue.clear(player)
+    ISTimedActionQueue.add(walk)
+end
 
-    local riding = Trips.riddenBy(player)
-    if riding then
-        local option = context:addOption(text("menu_where"), nil, nil)
-        local sub = ISContextMenu:getNew(context)
-        context:addSubMenu(option, sub)
-        addDestinations(sub, player, riding)
-        return
-    end
+-- Llamar, o ver cuanto falta y cancelar. Con square, la radio esta en el mundo y hay que ir hasta ella.
+local function addCall(context, player, radio, square)
     local trip = Trips.ownedBy(player)
     if trip then
         if trip.state == "coming" then
@@ -110,15 +113,33 @@ local function onWalkieMenu(num, context, items)
         context:addOption(text("menu_cancel"), trip, Trips.cancel)
         return
     end
-    local option = context:addOption(text("menu_call"), player, Trips.call, walkie)
+    local option = context:addOption(text("menu_call"), player, square and Menus.walkAndCall or Trips.call, radio, square)
     local ok, reason = Trips.canCall(player)
+    local problem = LXTD.radioProblem(radio)
     if not ok then
         tooltip(option, reason)
-    elseif not player:getInventory():containsRecursive(walkie) then
-        tooltip(option, text("take_walkie"))
-    elseif not LXTD.walkieWorks(walkie) then
-        tooltip(option, text("walkie_off"))
+    elseif problem then
+        tooltip(option, text(problem))
     end
+end
+
+local function addWhere(context, player, trip)
+    local option = context:addOption(text("menu_where"), nil, nil)
+    local sub = ISContextMenu:getNew(context)
+    context:addSubMenu(option, sub)
+    addDestinations(sub, player, trip)
+end
+
+local function onItemMenu(num, context, items)
+    local player = getSpecificPlayer(num)
+    if not player or player:isDead() then return end
+    local radios = {}
+    for _, item in ipairs(ISInventoryPane.getActualItems(items)) do
+        if LXTD.isRadio(item) then radios[#radios + 1] = item end
+    end
+    if #radios == 0 then return end
+    local riding = Trips.riddenBy(player)
+    if riding then addWhere(context, player, riding) else addCall(context, player, LXTD.bestRadio(radios)) end
 end
 
 -- ---------------------------------------------------------------- mundo
@@ -129,21 +150,43 @@ local function nearbyTaxi(player)
     end
 end
 
+-- La radio que hay donde se hizo clic, apoyada o tirada en el piso, y su tile.
+local function radioAt(worldobjects)
+    local radios, squares, seen = {}, {}, {}
+    for _, clicked in ipairs(worldobjects) do
+        local square = clicked:getSquare()
+        if square and not seen[square] then
+            seen[square] = true
+            local objects = square:getObjects()
+            for i = 0, objects:size() - 1 do
+                local object = objects:get(i)
+                if instanceof(object, "IsoWorldInventoryObject") then object = object:getItem() end
+                if LXTD.isRadio(object) then
+                    radios[#radios + 1] = object
+                    squares[object] = square
+                end
+            end
+        end
+    end
+    local radio = LXTD.bestRadio(radios)
+    if radio then return radio, squares[radio] end
+end
+
 local function onWorldMenu(num, context, worldobjects, test)
     local player = getSpecificPlayer(num)
     if not player or player:isDead() then return end
     local riding = Trips.riddenBy(player)
-    local near = not riding and nearbyTaxi(player)
-    if not riding and not near then return end
-    if test then return ISWorldObjectContextMenu.setTest() end
-    if near then
-        context:addOption(text("menu_board"), player, Menus.board, near.vehicle)
-        return
+    if riding then
+        if test then return ISWorldObjectContextMenu.setTest() end
+        return addWhere(context, player, riding)
     end
-    local option = context:addOption(text("menu_where"), nil, nil)
-    local sub = ISContextMenu:getNew(context)
-    context:addSubMenu(option, sub)
-    addDestinations(sub, player, riding)
+    if player:getVehicle() then return end
+    local near = nearbyTaxi(player)
+    local radio, square = radioAt(worldobjects)
+    if not near and not radio then return end
+    if test then return ISWorldObjectContextMenu.setTest() end
+    if near then context:addOption(text("menu_board"), player, Menus.board, near.vehicle) end
+    if radio then addCall(context, player, radio, square) end
 end
 
 -- ---------------------------------------------------------------- menu circular
@@ -168,7 +211,7 @@ function ISVehicleMenu.showRadialMenu(player, ...)
     if canBoard(player, trip) then menu:addSlice(text("menu_board"), icon, Menus.board, player, trip.vehicle) end
 end
 
-Events.OnFillInventoryObjectContextMenu.Add(onWalkieMenu)
+Events.OnFillInventoryObjectContextMenu.Add(onItemMenu)
 Events.OnFillWorldObjectContextMenu.Add(onWorldMenu)
 
 return Menus

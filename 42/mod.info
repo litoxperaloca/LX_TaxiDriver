@@ -1,12 +1,12 @@
 name=LX Taxi Driver [B42]
 id=LX_TaxiDriver
 author=litoxperaloca
-description=[EN] Call a taxi with any walkie-talkie. It gives you an ETA, drives to you on the real streets, lets everyone get in and takes you to the town you pick by the shortest road. Single-player and split-screen, keyboard and gamepad.
+description=[EN] Call a taxi with any walkie-talkie, radio or transmitter. It gives you an ETA, drives to you on the real streets, lets everyone get in and takes you to the town you pick by the shortest road. Single-player and split-screen, keyboard and gamepad.
 description=<LINE>
-description=[ES] Llamá un taxi con cualquier walkie. Te dice cuánto tarda, viene manejando por las calles reales, deja subir a todos y te lleva al pueblo que elijas por el camino más corto. Un jugador y pantalla dividida, teclado y mando.
+description=[ES] Llamá un taxi con cualquier walkie, radio o transmisor. Te dice cuánto tarda, viene manejando por las calles reales, deja subir a todos y te lleva al pueblo que elijas por el camino más corto. Un jugador y pantalla dividida, teclado y mando.
 description=<LINE>
-description=[RU] Вызовите такси по любой рации. Водитель назовёт время, приедет по настоящим улицам, посадит всех и отвезёт в выбранный город кратчайшей дорогой. Одиночная игра и разделённый экран, клавиатура и геймпад.
-modversion=0.1.0
+description=[RU] Вызовите такси по любой рации, радио или передатчику. Водитель назовёт время, приедет по настоящим улицам, посадит всех и отвезёт в выбранный город кратчайшей дорогой. Одиночная игра и разделённый экран, клавиатура и геймпад.
+modversion=0.2.0
 versionMin=42.23
 poster=poster.png
 icon=icon.png

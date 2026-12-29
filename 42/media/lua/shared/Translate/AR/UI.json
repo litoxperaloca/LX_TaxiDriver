@@ -1,6 +1,6 @@
 {
     "UI_LXTD_name": "LX Taxi Driver",
-    "UI_LXTD_desc": "Llamá un taxi con un walkie: clic derecho sobre él y \"Llamar un taxi\". Estas opciones valen también para partidas ya empezadas.",
+    "UI_LXTD_desc": "Llamá un taxi con cualquier walkie, radio o transmisor: clic derecho y \"Llamar un taxi\". Estas opciones valen también para partidas ya empezadas.",
     "UI_LXTD_no_java": "LX Taxi Driver: ZombieBuddy no cargó la parte Java, así que el taxi no puede manejar. Reiniciá el juego y permití LX_TaxiDriver cuando ZombieBuddy pregunte.",
     "UI_LXTD_no_multiplayer": "El taxi solo anda en partidas de un jugador o en pantalla dividida.",
     "UI_LXTD_loading": "La central de taxis está abriendo. Probá de nuevo en unos segundos.",
@@ -24,8 +24,9 @@
     "UI_LXTD_luggage": "Dejaste cosas en el auto. Si me voy, las dejo en la calle.",
     "UI_LXTD_bye": "Cuídense.",
     "UI_LXTD_no_seat": "No hay un asiento libre al que pueda llegar.",
-    "UI_LXTD_take_walkie": "Primero agarrá el walkie.",
-    "UI_LXTD_walkie_off": "Prendé el walkie. Necesita batería.",
+    "UI_LXTD_radio_place": "Primero apoyala en algún lado y prendela.",
+    "UI_LXTD_radio_off": "Primero prendela. Necesita batería o corriente.",
+    "UI_LXTD_radio_far": "No puedo llegar hasta esa radio.",
     "UI_LXTD_seconds": "%1 segundos",
     "UI_LXTD_minutes": "%1 min",
     "UI_LXTD_menu_call": "Llamar un taxi",
@@ -44,8 +45,8 @@
     "UI_LXTD_opt_max_tip": "Cuanto más lejos sale, más tarda.",
     "UI_LXTD_opt_wait": "Cuánto te espera (segundos)",
     "UI_LXTD_opt_wait_tip": "Si no sube nadie, se va.",
-    "UI_LXTD_opt_power": "El walkie tiene que estar prendido",
-    "UI_LXTD_opt_power_tip": "Apagado: se puede llamar con un walkie apagado o sin batería.",
+    "UI_LXTD_opt_power": "La radio tiene que estar prendida",
+    "UI_LXTD_opt_power_tip": "Apagado: se puede llamar con una radio apagada o sin batería.",
     "UI_LXTD_opt_hop": "Atajo cuando la calle está cortada",
     "UI_LXTD_opt_hop_tip": "Si no encuentra por dónde pasar, el taxi aparece del otro lado. Apagado: para ahí."
 }

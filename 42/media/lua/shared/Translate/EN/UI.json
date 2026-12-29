@@ -1,6 +1,6 @@
 {
     "UI_LXTD_name": "LX Taxi Driver",
-    "UI_LXTD_desc": "Call a taxi with a walkie-talkie: right-click it and pick \"Call a taxi\". These options also apply to games already started.",
+    "UI_LXTD_desc": "Call a taxi with any walkie-talkie, radio or transmitter: right-click it and pick \"Call a taxi\". These options also apply to games already started.",
     "UI_LXTD_no_java": "LX Taxi Driver: ZombieBuddy did not load its Java part, so the taxi can't drive. Restart the game and allow LX_TaxiDriver when ZombieBuddy asks.",
     "UI_LXTD_no_multiplayer": "The taxi only works in single-player and split-screen games.",
     "UI_LXTD_loading": "The taxi office is still opening. Try again in a few seconds.",
@@ -24,8 +24,9 @@
     "UI_LXTD_luggage": "You left things in the car. If I go, I'll leave them on the street.",
     "UI_LXTD_bye": "Take care.",
     "UI_LXTD_no_seat": "There's no free seat I can reach.",
-    "UI_LXTD_take_walkie": "Take the walkie-talkie first.",
-    "UI_LXTD_walkie_off": "Turn the walkie-talkie on. It needs a battery.",
+    "UI_LXTD_radio_place": "Put it down somewhere and turn it on first.",
+    "UI_LXTD_radio_off": "Turn it on first. It needs a battery or electricity.",
+    "UI_LXTD_radio_far": "I can't reach that radio.",
     "UI_LXTD_seconds": "%1 seconds",
     "UI_LXTD_minutes": "%1 min",
     "UI_LXTD_menu_call": "Call a taxi",
@@ -44,8 +45,8 @@
     "UI_LXTD_opt_max_tip": "The further it starts, the longer you wait.",
     "UI_LXTD_opt_wait": "How long it waits (seconds)",
     "UI_LXTD_opt_wait_tip": "If nobody gets in, it leaves.",
-    "UI_LXTD_opt_power": "The walkie-talkie must be on",
-    "UI_LXTD_opt_power_tip": "Off: you can call with a walkie-talkie that is off or has no battery.",
+    "UI_LXTD_opt_power": "The radio must be on",
+    "UI_LXTD_opt_power_tip": "Off: you can call with a radio that is off or has no power.",
     "UI_LXTD_opt_hop": "Shortcut past blocked roads",
     "UI_LXTD_opt_hop_tip": "If it can't find a way around, the taxi reappears on the other side. Off: it stops there."
 }

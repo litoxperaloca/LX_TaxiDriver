@@ -6,10 +6,10 @@
     "RU": "LX Taxi Driver"
   },
   "UI_LXTD_desc": {
-    "EN": "Call a taxi with a walkie-talkie: right-click it and pick \"Call a taxi\". These options also apply to games already started.",
-    "ES": "Llama un taxi con un walkie: clic derecho sobre él y \"Llamar un taxi\". Estas opciones valen también para partidas ya empezadas.",
-    "AR": "Llamá un taxi con un walkie: clic derecho sobre él y \"Llamar un taxi\". Estas opciones valen también para partidas ya empezadas.",
-    "RU": "Вызовите такси по рации: щёлкните по ней правой кнопкой и выберите «Вызвать такси». Настройки действуют и на уже начатые игры."
+    "EN": "Call a taxi with any walkie-talkie, radio or transmitter: right-click it and pick \"Call a taxi\". These options also apply to games already started.",
+    "ES": "Llama un taxi con cualquier walkie, radio o transmisor: clic derecho y \"Llamar un taxi\". Estas opciones valen también para partidas ya empezadas.",
+    "AR": "Llamá un taxi con cualquier walkie, radio o transmisor: clic derecho y \"Llamar un taxi\". Estas opciones valen también para partidas ya empezadas.",
+    "RU": "Вызовите такси по любой рации, радио или передатчику: щёлкните правой кнопкой и выберите «Вызвать такси». Настройки действуют и на уже начатые игры."
   },
   "UI_LXTD_no_java": {
     "EN": "LX Taxi Driver: ZombieBuddy did not load its Java part, so the taxi can't drive. Restart the game and allow LX_TaxiDriver when ZombieBuddy asks.",
@@ -149,17 +149,23 @@
     "AR": "No hay un asiento libre al que pueda llegar.",
     "RU": "Нет свободного места, до которого можно добраться."
   },
-  "UI_LXTD_take_walkie": {
-    "EN": "Take the walkie-talkie first.",
-    "ES": "Primero agarra el walkie.",
-    "AR": "Primero agarrá el walkie.",
-    "RU": "Сначала возьмите рацию."
+  "UI_LXTD_radio_place": {
+    "EN": "Put it down somewhere and turn it on first.",
+    "ES": "Primero colócala en algún lado y enciéndela.",
+    "AR": "Primero apoyala en algún lado y prendela.",
+    "RU": "Сначала поставьте её где-нибудь и включите."
   },
-  "UI_LXTD_walkie_off": {
-    "EN": "Turn the walkie-talkie on. It needs a battery.",
-    "ES": "Enciende el walkie. Necesita batería.",
-    "AR": "Prendé el walkie. Necesita batería.",
-    "RU": "Включите рацию. Нужна батарейка."
+  "UI_LXTD_radio_off": {
+    "EN": "Turn it on first. It needs a battery or electricity.",
+    "ES": "Primero enciéndela. Necesita batería o corriente.",
+    "AR": "Primero prendela. Necesita batería o corriente.",
+    "RU": "Сначала включите. Нужна батарейка или электричество."
+  },
+  "UI_LXTD_radio_far": {
+    "EN": "I can't reach that radio.",
+    "ES": "No puedo llegar hasta esa radio.",
+    "AR": "No puedo llegar hasta esa radio.",
+    "RU": "До этого радио не добраться."
   },
   "UI_LXTD_seconds": {
     "EN": "%1 seconds",
@@ -270,16 +276,16 @@
     "RU": "Если никто не сядет, уедет."
   },
   "UI_LXTD_opt_power": {
-    "EN": "The walkie-talkie must be on",
-    "ES": "El walkie tiene que estar encendido",
-    "AR": "El walkie tiene que estar prendido",
-    "RU": "Рация должна быть включена"
+    "EN": "The radio must be on",
+    "ES": "La radio tiene que estar encendida",
+    "AR": "La radio tiene que estar prendida",
+    "RU": "Рация или радио должны быть включены"
   },
   "UI_LXTD_opt_power_tip": {
-    "EN": "Off: you can call with a walkie-talkie that is off or has no battery.",
-    "ES": "Apagado: se puede llamar con un walkie apagado o sin batería.",
-    "AR": "Apagado: se puede llamar con un walkie apagado o sin batería.",
-    "RU": "Выкл.: можно вызвать и с выключенной рацией."
+    "EN": "Off: you can call with a radio that is off or has no power.",
+    "ES": "Apagado: se puede llamar con una radio apagada o sin batería.",
+    "AR": "Apagado: se puede llamar con una radio apagada o sin batería.",
+    "RU": "Выкл.: можно вызвать и с выключенного устройства."
   },
   "UI_LXTD_opt_hop": {
     "EN": "Shortcut past blocked roads",
