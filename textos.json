@@ -1,0 +1,296 @@
+{
+  "UI_LXTD_name": {
+    "EN": "LX Taxi Driver",
+    "ES": "LX Taxi Driver",
+    "AR": "LX Taxi Driver",
+    "RU": "LX Taxi Driver"
+  },
+  "UI_LXTD_desc": {
+    "EN": "Call a taxi with a walkie-talkie: right-click it and pick \"Call a taxi\". These options also apply to games already started.",
+    "ES": "Llama un taxi con un walkie: clic derecho sobre él y \"Llamar un taxi\". Estas opciones valen también para partidas ya empezadas.",
+    "AR": "Llamá un taxi con un walkie: clic derecho sobre él y \"Llamar un taxi\". Estas opciones valen también para partidas ya empezadas.",
+    "RU": "Вызовите такси по рации: щёлкните по ней правой кнопкой и выберите «Вызвать такси». Настройки действуют и на уже начатые игры."
+  },
+  "UI_LXTD_no_java": {
+    "EN": "LX Taxi Driver: ZombieBuddy did not load its Java part, so the taxi can't drive. Restart the game and allow LX_TaxiDriver when ZombieBuddy asks.",
+    "ES": "LX Taxi Driver: ZombieBuddy no cargó la parte Java, así que el taxi no puede manejar. Reinicia el juego y permite LX_TaxiDriver cuando ZombieBuddy pregunte.",
+    "AR": "LX Taxi Driver: ZombieBuddy no cargó la parte Java, así que el taxi no puede manejar. Reiniciá el juego y permití LX_TaxiDriver cuando ZombieBuddy pregunte.",
+    "RU": "LX Taxi Driver: ZombieBuddy не загрузил Java-часть, поэтому такси не может ехать. Перезапустите игру и разрешите LX_TaxiDriver, когда ZombieBuddy спросит."
+  },
+  "UI_LXTD_no_multiplayer": {
+    "EN": "The taxi only works in single-player and split-screen games.",
+    "ES": "El taxi solo funciona en partidas de un jugador o en pantalla dividida.",
+    "AR": "El taxi solo anda en partidas de un jugador o en pantalla dividida.",
+    "RU": "Такси работает только в одиночной игре и на разделённом экране."
+  },
+  "UI_LXTD_loading": {
+    "EN": "The taxi office is still opening. Try again in a few seconds.",
+    "ES": "La central de taxis está abriendo. Prueba de nuevo en unos segundos.",
+    "AR": "La central de taxis está abriendo. Probá de nuevo en unos segundos.",
+    "RU": "Диспетчерская ещё открывается. Попробуйте через несколько секунд."
+  },
+  "UI_LXTD_no_streets": {
+    "EN": "There are no streets on this map for a taxi.",
+    "ES": "Este mapa no tiene calles marcadas para el taxi.",
+    "AR": "Este mapa no tiene calles marcadas para el taxi.",
+    "RU": "На этой карте нет улиц для такси."
+  },
+  "UI_LXTD_too_far": {
+    "EN": "I can't get in there. Walk to a street and call me again.",
+    "ES": "Hasta ahí no puedo entrar. Acércate a una calle y vuelve a llamarme.",
+    "AR": "Hasta ahí no puedo entrar. Acercate a una calle y volvé a llamarme.",
+    "RU": "Туда мне не проехать. Выйдите к дороге и вызовите снова."
+  },
+  "UI_LXTD_no_taxi": {
+    "EN": "No taxis free right now. Try again later.",
+    "ES": "No hay taxis libres. Prueba más tarde.",
+    "AR": "No hay taxis libres. Probá más tarde.",
+    "RU": "Свободных такси нет. Попробуйте позже."
+  },
+  "UI_LXTD_coming": {
+    "EN": "On my way to %1. I'm %2 away, I'll be there in about %3.",
+    "ES": "Voy para %1. Estoy a %2, llego en unos %3.",
+    "AR": "Voy para %1. Estoy a %2, llego en unos %3.",
+    "RU": "Еду на %1. До вас %2, буду примерно через %3."
+  },
+  "UI_LXTD_here": {
+    "EN": "I'm here. Hop in, any seat but mine.",
+    "ES": "Ya llegué. Sube, cualquier asiento menos el mío.",
+    "AR": "Ya llegué. Subí, cualquier asiento menos el mío.",
+    "RU": "Я на месте. Садитесь на любое место, кроме моего."
+  },
+  "UI_LXTD_hurry": {
+    "EN": "I'm leaving in a moment. Are you coming?",
+    "ES": "En un momento me voy. ¿Vienes?",
+    "AR": "En un ratito me voy. ¿Venís?",
+    "RU": "Скоро уезжаю. Вы идёте?"
+  },
+  "UI_LXTD_gave_up": {
+    "EN": "Nobody showed up. I'm off.",
+    "ES": "No apareció nadie. Me voy.",
+    "AR": "No apareció nadie. Me voy.",
+    "RU": "Никто не пришёл. Я уехал."
+  },
+  "UI_LXTD_cancelled": {
+    "EN": "Okay, ride cancelled.",
+    "ES": "Listo, viaje cancelado.",
+    "AR": "Listo, viaje cancelado.",
+    "RU": "Хорошо, поездка отменена."
+  },
+  "UI_LXTD_where_to": {
+    "EN": "Where to?",
+    "ES": "¿A dónde vamos?",
+    "AR": "¿A dónde vamos?",
+    "RU": "Куда едем?"
+  },
+  "UI_LXTD_wait_friend": {
+    "EN": "Waiting for your friend to get in.",
+    "ES": "Esperamos a que suba tu compañero.",
+    "AR": "Esperamos a que suba tu compañero.",
+    "RU": "Ждём, пока сядет ваш друг."
+  },
+  "UI_LXTD_no_route": {
+    "EN": "There is no road to %1.",
+    "ES": "No hay camino hasta %1.",
+    "AR": "No hay camino hasta %1.",
+    "RU": "До %1 нет дороги."
+  },
+  "UI_LXTD_already_there": {
+    "EN": "We're already in %1.",
+    "ES": "Ya estamos en %1.",
+    "AR": "Ya estamos en %1.",
+    "RU": "Мы уже в %1."
+  },
+  "UI_LXTD_riding": {
+    "EN": "To %1, then. %2, about %3.",
+    "ES": "Vamos a %1. Son %2, unos %3.",
+    "AR": "Vamos a %1. Son %2, unos %3.",
+    "RU": "Едем в %1. Это %2, примерно %3."
+  },
+  "UI_LXTD_arrived": {
+    "EN": "Here we are, %1. Mind the zombies.",
+    "ES": "Llegamos a %1. Cuidado con los zombis.",
+    "AR": "Llegamos a %1. Ojo con los zombis.",
+    "RU": "Приехали, %1. Осторожнее с зомби."
+  },
+  "UI_LXTD_stopped": {
+    "EN": "I'll stop here.",
+    "ES": "Paro aquí.",
+    "AR": "Paro acá.",
+    "RU": "Останавливаюсь здесь."
+  },
+  "UI_LXTD_shortcut": {
+    "EN": "The road is blocked. I know a shortcut.",
+    "ES": "Está cortado. Conozco un atajo.",
+    "AR": "Está cortado. Conozco un atajo.",
+    "RU": "Дорога перекрыта. Я знаю объезд."
+  },
+  "UI_LXTD_blocked": {
+    "EN": "The road is blocked, I can't go any further.",
+    "ES": "Está cortado, de aquí no puedo pasar.",
+    "AR": "Está cortado, de acá no puedo pasar.",
+    "RU": "Дорога перекрыта, дальше не проехать."
+  },
+  "UI_LXTD_luggage": {
+    "EN": "You left things in the car. If I go, I'll leave them on the street.",
+    "ES": "Dejaste cosas en el auto. Si me voy, las dejo en la calle.",
+    "AR": "Dejaste cosas en el auto. Si me voy, las dejo en la calle.",
+    "RU": "Вы оставили вещи в машине. Если уеду, оставлю их на улице."
+  },
+  "UI_LXTD_bye": {
+    "EN": "Take care.",
+    "ES": "Cuídense.",
+    "AR": "Cuídense.",
+    "RU": "Берегите себя."
+  },
+  "UI_LXTD_no_seat": {
+    "EN": "There's no free seat I can reach.",
+    "ES": "No hay un asiento libre al que pueda llegar.",
+    "AR": "No hay un asiento libre al que pueda llegar.",
+    "RU": "Нет свободного места, до которого можно добраться."
+  },
+  "UI_LXTD_take_walkie": {
+    "EN": "Take the walkie-talkie first.",
+    "ES": "Primero agarra el walkie.",
+    "AR": "Primero agarrá el walkie.",
+    "RU": "Сначала возьмите рацию."
+  },
+  "UI_LXTD_walkie_off": {
+    "EN": "Turn the walkie-talkie on. It needs a battery.",
+    "ES": "Enciende el walkie. Necesita batería.",
+    "AR": "Prendé el walkie. Necesita batería.",
+    "RU": "Включите рацию. Нужна батарейка."
+  },
+  "UI_LXTD_seconds": {
+    "EN": "%1 seconds",
+    "ES": "%1 segundos",
+    "AR": "%1 segundos",
+    "RU": "%1 с"
+  },
+  "UI_LXTD_minutes": {
+    "EN": "%1 min",
+    "ES": "%1 min",
+    "AR": "%1 min",
+    "RU": "%1 мин"
+  },
+  "UI_LXTD_menu_call": {
+    "EN": "Call a taxi",
+    "ES": "Llamar un taxi",
+    "AR": "Llamar un taxi",
+    "RU": "Вызвать такси"
+  },
+  "UI_LXTD_menu_cancel": {
+    "EN": "Cancel the taxi",
+    "ES": "Cancelar el taxi",
+    "AR": "Cancelar el taxi",
+    "RU": "Отменить такси"
+  },
+  "UI_LXTD_menu_coming": {
+    "EN": "Taxi: %1 away, %2",
+    "ES": "Taxi: a %1, %2",
+    "AR": "Taxi: a %1, %2",
+    "RU": "Такси: %1, %2"
+  },
+  "UI_LXTD_menu_where": {
+    "EN": "Taxi: where to?",
+    "ES": "Taxi: ¿a dónde?",
+    "AR": "Taxi: ¿a dónde?",
+    "RU": "Такси: куда?"
+  },
+  "UI_LXTD_menu_left": {
+    "EN": "To %1: %2 left, %3",
+    "ES": "A %1: faltan %2, %3",
+    "AR": "A %1: faltan %2, %3",
+    "RU": "До %1: ещё %2, %3"
+  },
+  "UI_LXTD_menu_town": {
+    "EN": "%1 (%2, %3)",
+    "ES": "%1 (%2, %3)",
+    "AR": "%1 (%2, %3)",
+    "RU": "%1 (%2, %3)"
+  },
+  "UI_LXTD_menu_stop": {
+    "EN": "Stop here",
+    "ES": "Parar aquí",
+    "AR": "Parar acá",
+    "RU": "Остановиться здесь"
+  },
+  "UI_LXTD_menu_board": {
+    "EN": "Get in the taxi",
+    "ES": "Subirse al taxi",
+    "AR": "Subirse al taxi",
+    "RU": "Сесть в такси"
+  },
+  "UI_LXTD_opt_speed": {
+    "EN": "Cruising speed (km/h)",
+    "ES": "Velocidad de crucero (km/h)",
+    "AR": "Velocidad de crucero (km/h)",
+    "RU": "Крейсерская скорость (км/ч)"
+  },
+  "UI_LXTD_opt_speed_tip": {
+    "EN": "On an open road. The taxi slows down for bends, wrecks and people.",
+    "ES": "En calle libre. Baja solo en curvas, autos abandonados y gente.",
+    "AR": "En calle libre. Baja solo en curvas, autos abandonados y gente.",
+    "RU": "На свободной дороге. В поворотах, у брошенных машин и людей такси притормаживает."
+  },
+  "UI_LXTD_opt_min": {
+    "EN": "Shortest pick-up distance (tiles)",
+    "ES": "Distancia mínima de salida (tiles)",
+    "AR": "Distancia mínima de salida (tiles)",
+    "RU": "Мин. расстояние подачи (тайлы)"
+  },
+  "UI_LXTD_opt_min_tip": {
+    "EN": "The taxi sets off at least this far from you, by road.",
+    "ES": "El taxi sale por lo menos a esta distancia de ti, por calle.",
+    "AR": "El taxi sale por lo menos a esta distancia tuya, por calle.",
+    "RU": "Такси выезжает не ближе этого расстояния по дороге."
+  },
+  "UI_LXTD_opt_max": {
+    "EN": "Longest pick-up distance (tiles)",
+    "ES": "Distancia máxima de salida (tiles)",
+    "AR": "Distancia máxima de salida (tiles)",
+    "RU": "Макс. расстояние подачи (тайлы)"
+  },
+  "UI_LXTD_opt_max_tip": {
+    "EN": "The further it starts, the longer you wait.",
+    "ES": "Cuanto más lejos sale, más tarda.",
+    "AR": "Cuanto más lejos sale, más tarda.",
+    "RU": "Чем дальше, тем дольше ждать."
+  },
+  "UI_LXTD_opt_wait": {
+    "EN": "How long it waits (seconds)",
+    "ES": "Cuánto te espera (segundos)",
+    "AR": "Cuánto te espera (segundos)",
+    "RU": "Сколько ждёт (секунды)"
+  },
+  "UI_LXTD_opt_wait_tip": {
+    "EN": "If nobody gets in, it leaves.",
+    "ES": "Si no sube nadie, se va.",
+    "AR": "Si no sube nadie, se va.",
+    "RU": "Если никто не сядет, уедет."
+  },
+  "UI_LXTD_opt_power": {
+    "EN": "The walkie-talkie must be on",
+    "ES": "El walkie tiene que estar encendido",
+    "AR": "El walkie tiene que estar prendido",
+    "RU": "Рация должна быть включена"
+  },
+  "UI_LXTD_opt_power_tip": {
+    "EN": "Off: you can call with a walkie-talkie that is off or has no battery.",
+    "ES": "Apagado: se puede llamar con un walkie apagado o sin batería.",
+    "AR": "Apagado: se puede llamar con un walkie apagado o sin batería.",
+    "RU": "Выкл.: можно вызвать и с выключенной рацией."
+  },
+  "UI_LXTD_opt_hop": {
+    "EN": "Shortcut past blocked roads",
+    "ES": "Atajo cuando la calle está cortada",
+    "AR": "Atajo cuando la calle está cortada",
+    "RU": "Объезд перекрытых дорог"
+  },
+  "UI_LXTD_opt_hop_tip": {
+    "EN": "If it can't find a way around, the taxi reappears on the other side. Off: it stops there.",
+    "ES": "Si no encuentra por dónde pasar, el taxi aparece del otro lado. Apagado: para ahí.",
+    "AR": "Si no encuentra por dónde pasar, el taxi aparece del otro lado. Apagado: para ahí.",
+    "RU": "Если объехать нельзя, такси появится с другой стороны. Выкл.: остановится там."
+  }
+}

@@ -1,0 +1,10 @@
+*.bak
+*.tmp
+*.log
+Thumbs.db
+build/
+out/
+*.class
+_claude_work/
+*.der
+*-private.*
