@@ -126,7 +126,7 @@
     "UI_LXTD_deal_auto": "Elegir solo",
     "UI_LXTD_deal_all": "Todo / nada",
     "UI_LXTD_deal_close": "Salir",
-    "UI_LXTD_opt_price": "Precio de los viajes (%)",
+    "UI_LXTD_opt_price": "Precio de los viajes (%%)",
     "UI_LXTD_opt_price_tip": "100 es la tarifa normal. En 0, todos los viajes son gratis.",
     "UI_LXTD_opt_meter": "Mostrar el taxímetro",
     "UI_LXTD_opt_meter_tip": "Un panel chico con las fichas, la distancia y el tiempo. Cada jugador puede ocultarlo desde el menú circular TaxiDriver.",

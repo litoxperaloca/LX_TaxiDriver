@@ -2,6 +2,15 @@
 
 All notable changes to **LX Taxi Driver**.
 
+## v0.3.2
+
+Two warnings gone from `console.txt`. Nothing changes in the game.
+
+### Fixed
+
+- The "Price of the rides (%)" option had an unescaped percent sign.
+- The mod asked for the game's walking action by a file name that does not exist.
+
 ## v0.3.1
 
 Gets along with the companion mods. Tested only outside the game.

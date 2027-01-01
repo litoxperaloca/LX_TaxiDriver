@@ -126,7 +126,7 @@
     "UI_LXTD_deal_auto": "Авто",
     "UI_LXTD_deal_all": "Всё / ничего",
     "UI_LXTD_deal_close": "Закрыть",
-    "UI_LXTD_opt_price": "Цена поездок (%)",
+    "UI_LXTD_opt_price": "Цена поездок (%%)",
     "UI_LXTD_opt_price_tip": "100 — обычный тариф. 0: все поездки бесплатны.",
     "UI_LXTD_opt_meter": "Показывать счётчик",
     "UI_LXTD_opt_meter_tip": "Маленькая панель с ценой, расстоянием и временем. Каждый игрок может скрыть её в меню TaxiDriver.",

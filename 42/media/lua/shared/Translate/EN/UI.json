@@ -126,7 +126,7 @@
     "UI_LXTD_deal_auto": "Auto",
     "UI_LXTD_deal_all": "All / none",
     "UI_LXTD_deal_close": "Close",
-    "UI_LXTD_opt_price": "Price of the rides (%)",
+    "UI_LXTD_opt_price": "Price of the rides (%%)",
     "UI_LXTD_opt_price_tip": "100 is the normal fare. 0: every ride is free.",
     "UI_LXTD_opt_meter": "Show the meter",
     "UI_LXTD_opt_meter_tip": "A small panel with the fare, distance and time. Each player can hide it from the TaxiDriver wheel.",

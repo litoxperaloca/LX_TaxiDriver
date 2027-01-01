@@ -762,10 +762,10 @@
     "RU": "Закрыть"
   },
   "UI_LXTD_opt_price": {
-    "EN": "Price of the rides (%)",
-    "ES": "Precio de los viajes (%)",
-    "AR": "Precio de los viajes (%)",
-    "RU": "Цена поездок (%)"
+    "EN": "Price of the rides (%%)",
+    "ES": "Precio de los viajes (%%)",
+    "AR": "Precio de los viajes (%%)",
+    "RU": "Цена поездок (%%)"
   },
   "UI_LXTD_opt_price_tip": {
     "EN": "100 is the normal fare. 0: every ride is free.",
