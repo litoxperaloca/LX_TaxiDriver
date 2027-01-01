@@ -25,6 +25,9 @@ local controls = {
     wait = opts:addSlider("wait", text("opt_wait"), 40, 300, 10, cfg.wait, text("opt_wait_tip")),
     needPower = opts:addTickBox("needPower", text("opt_power"), cfg.needPower, text("opt_power_tip")),
     hop = opts:addTickBox("hop", text("opt_hop"), cfg.hop, text("opt_hop_tip")),
+    price = opts:addSlider("price", text("opt_price"), 0, 300, 25, cfg.price, text("opt_price_tip")),
+    meter = opts:addTickBox("meter", text("opt_meter"), cfg.meter, text("opt_meter_tip")),
+    key = opts:addKeyBind("key", text("opt_key"), cfg.key, text("opt_key_tip")),
 }
 
 opts.apply = function()

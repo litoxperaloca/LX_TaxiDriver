@@ -47,7 +47,8 @@ function Panel:prerender()
     end
     -- Se recalcula siempre: la pantalla dividida puede cambiar en medio de la partida.
     self:setX(getPlayerScreenLeft(self.playerNum) + (getPlayerScreenWidth(self.playerNum) - self.width) / 2)
-    self:setY(getPlayerScreenTop(self.playerNum) + getPlayerScreenHeight(self.playerNum) * 0.80 - self.height)
+    -- debajo de los menus circulares y arriba de la barra de objetos, tambien con 720 de alto
+    self:setY(getPlayerScreenTop(self.playerNum) + getPlayerScreenHeight(self.playerNum) - 72 - self.height)
     self:drawRect(0, 0, self.width, self.height, 0.72, 0.05, 0.05, 0.05)
     self:drawRect(0, 0, 4, self.height, 0.95, 0.98, 0.78, 0.12)
     self:drawText(LXTD.text("name"), PAD, PAD - 4, 0.98, 0.78, 0.12, 1, UIFont.Small)

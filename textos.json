@@ -6,10 +6,10 @@
     "RU": "LX Taxi Driver"
   },
   "UI_LXTD_desc": {
-    "EN": "Call a taxi with any walkie-talkie, radio or transmitter: right-click it and pick \"Call a taxi\". These options also apply to games already started.",
-    "ES": "Llama un taxi con cualquier walkie, radio o transmisor: clic derecho y \"Llamar un taxi\". Estas opciones valen también para partidas ya empezadas.",
-    "AR": "Llamá un taxi con cualquier walkie, radio o transmisor: clic derecho y \"Llamar un taxi\". Estas opciones valen también para partidas ya empezadas.",
-    "RU": "Вызовите такси по любой рации, радио или передатчику: щёлкните правой кнопкой и выберите «Вызвать такси». Настройки действуют и на уже начатые игры."
+    "EN": "Call a taxi with any walkie-talkie, radio or transmitter: right-click it, or open the TaxiDriver wheel. These options also apply to games already started.",
+    "ES": "Llama un taxi con cualquier walkie, radio o transmisor: clic derecho, o desde el menú circular TaxiDriver. Estas opciones valen también para partidas ya empezadas.",
+    "AR": "Llamá un taxi con cualquier walkie, radio o transmisor: clic derecho, o desde el menú circular TaxiDriver. Estas opciones valen también para partidas ya empezadas.",
+    "RU": "Вызовите такси по любой рации, радио или передатчику: правой кнопкой или через круговое меню TaxiDriver. Настройки действуют и на уже начатые игры."
   },
   "UI_LXTD_no_java": {
     "EN": "LX Taxi Driver: ZombieBuddy did not load its Java part, so the taxi can't drive. Restart the game and allow LX_TaxiDriver when ZombieBuddy asks.",
@@ -90,28 +90,28 @@
     "RU": "Ждём, пока сядет ваш друг."
   },
   "UI_LXTD_no_route": {
-    "EN": "There is no road to %1.",
-    "ES": "No hay camino hasta %1.",
-    "AR": "No hay camino hasta %1.",
-    "RU": "До %1 нет дороги."
+    "EN": "There is no road there: %1.",
+    "ES": "No hay camino: %1.",
+    "AR": "No hay camino: %1.",
+    "RU": "Туда нет дороги: %1."
   },
   "UI_LXTD_already_there": {
-    "EN": "We're already in %1.",
-    "ES": "Ya estamos en %1.",
-    "AR": "Ya estamos en %1.",
-    "RU": "Мы уже в %1."
+    "EN": "We're already there: %1.",
+    "ES": "Ya estamos ahí: %1.",
+    "AR": "Ya estamos ahí: %1.",
+    "RU": "Мы уже на месте: %1."
   },
   "UI_LXTD_riding": {
-    "EN": "To %1, then. %2, about %3.",
-    "ES": "Vamos a %1. Son %2, unos %3.",
-    "AR": "Vamos a %1. Son %2, unos %3.",
-    "RU": "Едем в %1. Это %2, примерно %3."
+    "EN": "Next stop: %1. %2, about %3.",
+    "ES": "Próxima parada: %1. Son %2, unos %3.",
+    "AR": "Próxima parada: %1. Son %2, unos %3.",
+    "RU": "Едем: %1. Это %2, примерно %3."
   },
   "UI_LXTD_arrived": {
-    "EN": "Here we are, %1. Mind the zombies.",
-    "ES": "Llegamos a %1. Cuidado con los zombis.",
-    "AR": "Llegamos a %1. Ojo con los zombis.",
-    "RU": "Приехали, %1. Осторожнее с зомби."
+    "EN": "Here we are: %1. Mind the zombies.",
+    "ES": "Llegamos: %1. Cuidado con los zombis.",
+    "AR": "Llegamos: %1. Ojo con los zombis.",
+    "RU": "Приехали: %1. Осторожнее с зомби."
   },
   "UI_LXTD_stopped": {
     "EN": "I'll stop here.",
@@ -198,22 +198,16 @@
     "RU": "Такси: %1, %2"
   },
   "UI_LXTD_menu_where": {
-    "EN": "Taxi: where to?",
-    "ES": "Taxi: ¿a dónde?",
-    "AR": "Taxi: ¿a dónde?",
-    "RU": "Такси: куда?"
+    "EN": "Where to?",
+    "ES": "¿A dónde?",
+    "AR": "¿A dónde?",
+    "RU": "Куда едем?"
   },
   "UI_LXTD_menu_left": {
     "EN": "To %1: %2 left, %3",
     "ES": "A %1: faltan %2, %3",
     "AR": "A %1: faltan %2, %3",
     "RU": "До %1: ещё %2, %3"
-  },
-  "UI_LXTD_menu_town": {
-    "EN": "%1 (%2, %3)",
-    "ES": "%1 (%2, %3)",
-    "AR": "%1 (%2, %3)",
-    "RU": "%1 (%2, %3)"
   },
   "UI_LXTD_menu_stop": {
     "EN": "Stop here",
@@ -298,5 +292,509 @@
     "ES": "Si no encuentra por dónde pasar, el taxi aparece del otro lado. Apagado: para ahí.",
     "AR": "Si no encuentra por dónde pasar, el taxi aparece del otro lado. Apagado: para ahí.",
     "RU": "Если объехать нельзя, такси появится с другой стороны. Выкл.: остановится там."
+  },
+  "UI_LXTD_here_gunner": {
+    "EN": "I'm here. My gunner covers you while you get in.",
+    "ES": "Ya llegué. Mi artillero te cubre mientras subes.",
+    "AR": "Ya llegué. Mi artillero te cubre mientras subís.",
+    "RU": "Я на месте. Стрелок прикроет, пока садитесь."
+  },
+  "UI_LXTD_here_van": {
+    "EN": "I'm here. Two of my people are walking over to bring you in.",
+    "ES": "Ya llegué. Dos de los míos van a buscarte para traerte.",
+    "AR": "Ya llegué. Dos de los míos van a buscarte y te traen.",
+    "RU": "Я на месте. Двое моих людей идут за вами."
+  },
+  "UI_LXTD_wait_crew": {
+    "EN": "Wait, my people are getting in.",
+    "ES": "Espera, que suben los míos.",
+    "AR": "Aguantá, que suben los míos.",
+    "RU": "Подождите, мои садятся."
+  },
+  "UI_LXTD_new_course": {
+    "EN": "Got it, changing course: %1. %2.",
+    "ES": "Bueno, cambio de rumbo: %1. %2.",
+    "AR": "Dale, cambio de rumbo: %1. %2.",
+    "RU": "Понял, меняю курс: %1. %2."
+  },
+  "UI_LXTD_refuel": {
+    "EN": "Running low. I'll pour in a jerrycan, it takes a moment.",
+    "ES": "Queda poca gasolina. Le echo un bidón, es un momento.",
+    "AR": "Queda poca nafta. Le echo un bidón, es un toque.",
+    "RU": "Бензина мало. Залью канистру, это минутка."
+  },
+  "UI_LXTD_fare": {
+    "EN": "%1 tokens",
+    "ES": "%1 fichas",
+    "AR": "%1 fichas",
+    "RU": "%1 жет."
+  },
+  "UI_LXTD_rate": {
+    "EN": "%1 tokens + %2 per km",
+    "ES": "%1 fichas + %2 por km",
+    "AR": "%1 fichas + %2 por km",
+    "RU": "%1 жет. + %2 за км"
+  },
+  "UI_LXTD_free": {
+    "EN": "Free",
+    "ES": "Gratis",
+    "AR": "Gratis",
+    "RU": "Бесплатно"
+  },
+  "UI_LXTD_riding_fare": {
+    "EN": "About %1 tokens.",
+    "ES": "Van a ser unas %1 fichas.",
+    "AR": "Van a ser unas %1 fichas.",
+    "RU": "Выйдет около %1 жетонов."
+  },
+  "UI_LXTD_riding_poor": {
+    "EN": "I don't see that much on you. You'd better pay me.",
+    "ES": "No veo que lleves tanto. Más te vale pagarme.",
+    "AR": "No veo que tengas tanto encima. Más te vale pagarme.",
+    "RU": "Что-то я не вижу у вас столько. Лучше заплатите."
+  },
+  "UI_LXTD_due": {
+    "EN": "You owe %1 tokens.",
+    "ES": "Debes %1 fichas.",
+    "AR": "Debés %1 fichas.",
+    "RU": "С вас %1 жетонов."
+  },
+  "UI_LXTD_pay_up": {
+    "EN": "Hey! That's %1 tokens. Open the taxi menu and pay me.",
+    "ES": "¡Eh! Son %1 fichas. Abre el menú del taxi y págame.",
+    "AR": "¡Eh! Son %1 fichas. Abrí el menú del taxi y pagame.",
+    "RU": "Эй! С вас %1 жетонов. Откройте меню такси и заплатите."
+  },
+  "UI_LXTD_pay_last": {
+    "EN": "Last time I ask: %1 tokens, or I'm getting out of the car.",
+    "ES": "Última vez que te lo digo: %1 fichas, o me bajo del auto.",
+    "AR": "Última vez que te lo digo: %1 fichas, o me bajo del auto.",
+    "RU": "Последний раз говорю: %1 жетонов, или я выхожу из машины."
+  },
+  "UI_LXTD_paid": {
+    "EN": "We're even. Pleasure doing business.",
+    "ES": "Estamos a mano. Un gusto.",
+    "AR": "Estamos a mano. Un gusto.",
+    "RU": "В расчёте. Приятно иметь дело."
+  },
+  "UI_LXTD_paid_part": {
+    "EN": "Good, %1 tokens to go.",
+    "ES": "Bien, faltan %1 fichas.",
+    "AR": "Bien, faltan %1 fichas.",
+    "RU": "Хорошо, осталось %1 жетонов."
+  },
+  "UI_LXTD_fight_debt": {
+    "EN": "You asked for it. Nobody rides for free.",
+    "ES": "Tú te lo buscaste. Gratis no viaja nadie.",
+    "AR": "Vos te la buscaste. Gratis no viaja nadie.",
+    "RU": "Сами напросились. Бесплатно никто не ездит."
+  },
+  "UI_LXTD_fight_betrayed": {
+    "EN": "Wrong driver, pal.",
+    "ES": "Te equivocaste de taxista.",
+    "AR": "Te equivocaste de taxista, hermano.",
+    "RU": "Не на того таксиста напал."
+  },
+  "UI_LXTD_robbed": {
+    "EN": "Thieves! No more taxis for you.",
+    "ES": "¡Ladrones! Para ustedes no hay más taxis.",
+    "AR": "¡Chorros! Para ustedes no hay más taxis.",
+    "RU": "Ворьё! Такси вам больше не будет."
+  },
+  "UI_LXTD_betrayed": {
+    "EN": "What are you doing?!",
+    "ES": "¡¿Qué haces?!",
+    "AR": "¡¿Qué hacés?!",
+    "RU": "Ты что делаешь?!"
+  },
+  "UI_LXTD_driver_dead": {
+    "EN": "The driver is down. He has the car keys on him, and the trunk is open.",
+    "ES": "El taxista cayó. Tiene encima las llaves del auto, y el maletero quedó abierto.",
+    "AR": "El taxista cayó. Tiene encima las llaves del auto, y el baúl quedó abierto.",
+    "RU": "Таксист убит. Ключи от машины при нём, багажник открыт."
+  },
+  "UI_LXTD_banned": {
+    "EN": "The taxi office doesn't want to hear from you. Try in %1 hours.",
+    "ES": "La central no quiere saber nada contigo. Prueba en %1 horas.",
+    "AR": "La central no quiere saber nada con vos. Probá en %1 horas.",
+    "RU": "Диспетчер не хочет вас слышать. Попробуйте через %1 ч."
+  },
+  "UI_LXTD_no_bandits": {
+    "EN": "Needs the Bandits 2 mod.",
+    "ES": "Necesita el mod Bandits 2.",
+    "AR": "Necesita el mod Bandits 2.",
+    "RU": "Нужен мод Bandits 2."
+  },
+  "UI_LXTD_menu_places": {
+    "EN": "Nearest places",
+    "ES": "Lugares más cercanos",
+    "AR": "Lugares más cercanos",
+    "RU": "Ближайшие места"
+  },
+  "UI_LXTD_menu_towns": {
+    "EN": "Towns",
+    "ES": "Pueblos",
+    "AR": "Pueblos",
+    "RU": "Города"
+  },
+  "UI_LXTD_menu_pay": {
+    "EN": "Pay or barter",
+    "ES": "Pagar o trueque",
+    "AR": "Pagar o trueque",
+    "RU": "Оплата и обмен"
+  },
+  "UI_LXTD_menu_betray": {
+    "EN": "Betray the driver",
+    "ES": "Traicionar al taxista",
+    "AR": "Traicionar al taxista",
+    "RU": "Предать таксиста"
+  },
+  "UI_LXTD_betray_yes": {
+    "EN": "Yes, get him out",
+    "ES": "Sí, que se baje",
+    "AR": "Sí, que se baje",
+    "RU": "Да, пусть выходит"
+  },
+  "UI_LXTD_betray_warn": {
+    "EN": "He is armed and really good",
+    "ES": "Está armado y es muy bueno",
+    "AR": "Está armado y es muy bueno",
+    "RU": "Он вооружён и очень опасен"
+  },
+  "UI_LXTD_betray_no": {
+    "EN": "Better not",
+    "ES": "Mejor no",
+    "AR": "Mejor no",
+    "RU": "Лучше не надо"
+  },
+  "UI_LXTD_back": {
+    "EN": "Back",
+    "ES": "Volver",
+    "AR": "Volver",
+    "RU": "Назад"
+  },
+  "UI_LXTD_kind_common": {
+    "EN": "Regular taxi",
+    "ES": "Taxi común",
+    "AR": "Taxi común",
+    "RU": "Обычное такси"
+  },
+  "UI_LXTD_kind_gunner": {
+    "EN": "With a gunner",
+    "ES": "Con artillero",
+    "AR": "Con artillero",
+    "RU": "Со стрелком"
+  },
+  "UI_LXTD_kind_van": {
+    "EN": "Van with two mercenaries",
+    "ES": "Van con dos mercenarios",
+    "AR": "Van con dos mercenarios",
+    "RU": "Фургон с двумя наёмниками"
+  },
+  "UI_LXTD_radio_none": {
+    "EN": "You need a walkie-talkie or a radio.",
+    "ES": "Necesitas un walkie o una radio.",
+    "AR": "Necesitás un walkie o una radio.",
+    "RU": "Нужна рация или радио."
+  },
+  "UI_LXTD_have_taxi": {
+    "EN": "You already have a taxi.",
+    "ES": "Ya tienes un taxi.",
+    "AR": "Ya tenés un taxi.",
+    "RU": "У вас уже есть такси."
+  },
+  "UI_LXTD_no_taxi_called": {
+    "EN": "You haven't called one.",
+    "ES": "No pediste ninguno.",
+    "AR": "No pediste ninguno.",
+    "RU": "Вы не вызывали."
+  },
+  "UI_LXTD_no_taxi_here": {
+    "EN": "No taxi next to you.",
+    "ES": "No hay un taxi al lado.",
+    "AR": "No hay un taxi al lado tuyo.",
+    "RU": "Рядом нет такси."
+  },
+  "UI_LXTD_cancel_riding": {
+    "EN": "Ask to stop instead.",
+    "ES": "Ya estás arriba: pide que pare.",
+    "AR": "Ya estás arriba: pedile que pare.",
+    "RU": "Вы уже едете: попросите остановиться."
+  },
+  "UI_LXTD_get_in_first": {
+    "EN": "Get in first.",
+    "ES": "Primero súbete.",
+    "AR": "Primero subite.",
+    "RU": "Сначала сядьте."
+  },
+  "UI_LXTD_already_in": {
+    "EN": "You're already in.",
+    "ES": "Ya estás arriba.",
+    "AR": "Ya estás arriba.",
+    "RU": "Вы уже внутри."
+  },
+  "UI_LXTD_not_moving": {
+    "EN": "We're not moving.",
+    "ES": "No está en viaje.",
+    "AR": "No está en viaje.",
+    "RU": "Мы не едем."
+  },
+  "UI_LXTD_going_there": {
+    "EN": "We're going there.",
+    "ES": "Estamos yendo.",
+    "AR": "Estamos yendo.",
+    "RU": "Уже едем туда."
+  },
+  "UI_LXTD_nothing_near": {
+    "EN": "Nothing to show.",
+    "ES": "No hay ninguno.",
+    "AR": "No hay ninguno.",
+    "RU": "Ничего нет."
+  },
+  "UI_LXTD_friend": {
+    "EN": "Teammate",
+    "ES": "Compañero",
+    "AR": "Compañero",
+    "RU": "Товарищ"
+  },
+  "UI_LXTD_player": {
+    "EN": "Player %1",
+    "ES": "Jugador %1",
+    "AR": "Jugador %1",
+    "RU": "Игрок %1"
+  },
+  "UI_LXTD_place_police": {
+    "EN": "Police station",
+    "ES": "Comisaría",
+    "AR": "Comisaría",
+    "RU": "Полиция"
+  },
+  "UI_LXTD_place_hospital": {
+    "EN": "Hospital",
+    "ES": "Hospital",
+    "AR": "Hospital",
+    "RU": "Больница"
+  },
+  "UI_LXTD_place_clinic": {
+    "EN": "Clinic",
+    "ES": "Clínica",
+    "AR": "Clínica",
+    "RU": "Клиника"
+  },
+  "UI_LXTD_place_pharmacy": {
+    "EN": "Pharmacy",
+    "ES": "Farmacia",
+    "AR": "Farmacia",
+    "RU": "Аптека"
+  },
+  "UI_LXTD_place_guns": {
+    "EN": "Gun store",
+    "ES": "Armería",
+    "AR": "Armería",
+    "RU": "Оружейный магазин"
+  },
+  "UI_LXTD_place_army": {
+    "EN": "Military",
+    "ES": "Zona militar",
+    "AR": "Zona militar",
+    "RU": "Военный объект"
+  },
+  "UI_LXTD_place_gas": {
+    "EN": "Gas station",
+    "ES": "Gasolinera",
+    "AR": "Estación de servicio",
+    "RU": "Заправка"
+  },
+  "UI_LXTD_place_food": {
+    "EN": "Food store",
+    "ES": "Tienda de comida",
+    "AR": "Supermercado o almacén",
+    "RU": "Продукты"
+  },
+  "UI_LXTD_place_tools": {
+    "EN": "Hardware store",
+    "ES": "Ferretería",
+    "AR": "Ferretería",
+    "RU": "Инструменты"
+  },
+  "UI_LXTD_place_mechanic": {
+    "EN": "Car workshop",
+    "ES": "Taller mecánico",
+    "AR": "Taller mecánico",
+    "RU": "Автомастерская"
+  },
+  "UI_LXTD_place_fire": {
+    "EN": "Fire station",
+    "ES": "Bomberos",
+    "AR": "Bomberos",
+    "RU": "Пожарная часть"
+  },
+  "UI_LXTD_place_books": {
+    "EN": "Books",
+    "ES": "Libros",
+    "AR": "Libros",
+    "RU": "Книги"
+  },
+  "UI_LXTD_place_back": {
+    "EN": "Where you got in",
+    "ES": "Donde subiste",
+    "AR": "Donde te subiste",
+    "RU": "Где вы сели"
+  },
+  "UI_LXTD_meter_show": {
+    "EN": "Show the meter",
+    "ES": "Mostrar taxímetro",
+    "AR": "Mostrar taxímetro",
+    "RU": "Показать счётчик"
+  },
+  "UI_LXTD_meter_hide": {
+    "EN": "Hide the meter",
+    "ES": "Ocultar taxímetro",
+    "AR": "Ocultar taxímetro",
+    "RU": "Скрыть счётчик"
+  },
+  "UI_LXTD_meter_coming": {
+    "EN": "Taxi on its way",
+    "ES": "Taxi en camino",
+    "AR": "Taxi en camino",
+    "RU": "Такси едет"
+  },
+  "UI_LXTD_meter_waiting": {
+    "EN": "Taxi waiting for you",
+    "ES": "El taxi te espera",
+    "AR": "El taxi te espera",
+    "RU": "Такси ждёт вас"
+  },
+  "UI_LXTD_meter_refuel": {
+    "EN": "Refuelling",
+    "ES": "Cargando gasolina",
+    "AR": "Cargando nafta",
+    "RU": "Заправка"
+  },
+  "UI_LXTD_meter_due": {
+    "EN": "To pay",
+    "ES": "A pagar",
+    "AR": "A pagar",
+    "RU": "К оплате"
+  },
+  "UI_LXTD_meter_stopped": {
+    "EN": "Taxi stopped",
+    "ES": "Taxi parado",
+    "AR": "Taxi parado",
+    "RU": "Такси стоит"
+  },
+  "UI_LXTD_deal_yours": {
+    "EN": "Yours",
+    "ES": "Lo tuyo",
+    "AR": "Lo tuyo",
+    "RU": "Ваше"
+  },
+  "UI_LXTD_deal_trunk": {
+    "EN": "Taxi trunk",
+    "ES": "Maletero del taxi",
+    "AR": "Baúl del taxi",
+    "RU": "Багажник такси"
+  },
+  "UI_LXTD_deal_none": {
+    "EN": "Nothing he would take.",
+    "ES": "Nada que le sirva.",
+    "AR": "Nada que le sirva.",
+    "RU": "Ничего подходящего."
+  },
+  "UI_LXTD_deal_empty": {
+    "EN": "Empty.",
+    "ES": "Vacío.",
+    "AR": "Vacío.",
+    "RU": "Пусто."
+  },
+  "UI_LXTD_deal_total": {
+    "EN": "You give %1 - You take %2 - You owe %3",
+    "ES": "Das %1 - Te llevas %2 - Debes %3",
+    "AR": "Das %1 - Te llevás %2 - Debés %3",
+    "RU": "Отдаёте %1 - Берёте %2 - Долг %3"
+  },
+  "UI_LXTD_deal_missing": {
+    "EN": "%1 tokens short",
+    "ES": "Faltan %1 fichas",
+    "AR": "Faltan %1 fichas",
+    "RU": "Не хватает %1 жет."
+  },
+  "UI_LXTD_deal_credit": {
+    "EN": "%1 tokens left over, kept for next time",
+    "ES": "Sobran %1 fichas, quedan a favor",
+    "AR": "Sobran %1 fichas, quedan a favor",
+    "RU": "Лишних %1 жет., останутся на счету"
+  },
+  "UI_LXTD_deal_even": {
+    "EN": "You're even",
+    "ES": "Quedan a mano",
+    "AR": "Quedan a mano",
+    "RU": "В расчёте"
+  },
+  "UI_LXTD_deal_short": {
+    "EN": "To take things you have to cover them, and the ride.",
+    "ES": "Para llevarte algo tienes que cubrirlo, y también el viaje.",
+    "AR": "Para llevarte algo tenés que cubrirlo, y también el viaje.",
+    "RU": "Чтобы взять вещи, покройте их цену и поездку."
+  },
+  "UI_LXTD_deal_ok": {
+    "EN": "Deal",
+    "ES": "Trato",
+    "AR": "Trato",
+    "RU": "Сделка"
+  },
+  "UI_LXTD_deal_auto": {
+    "EN": "Auto",
+    "ES": "Elegir solo",
+    "AR": "Elegir solo",
+    "RU": "Авто"
+  },
+  "UI_LXTD_deal_all": {
+    "EN": "All / none",
+    "ES": "Todo / nada",
+    "AR": "Todo / nada",
+    "RU": "Всё / ничего"
+  },
+  "UI_LXTD_deal_close": {
+    "EN": "Close",
+    "ES": "Salir",
+    "AR": "Salir",
+    "RU": "Закрыть"
+  },
+  "UI_LXTD_opt_price": {
+    "EN": "Price of the rides (%)",
+    "ES": "Precio de los viajes (%)",
+    "AR": "Precio de los viajes (%)",
+    "RU": "Цена поездок (%)"
+  },
+  "UI_LXTD_opt_price_tip": {
+    "EN": "100 is the normal fare. 0: every ride is free.",
+    "ES": "100 es la tarifa normal. En 0, todos los viajes son gratis.",
+    "AR": "100 es la tarifa normal. En 0, todos los viajes son gratis.",
+    "RU": "100 — обычный тариф. 0: все поездки бесплатны."
+  },
+  "UI_LXTD_opt_meter": {
+    "EN": "Show the meter",
+    "ES": "Mostrar el taxímetro",
+    "AR": "Mostrar el taxímetro",
+    "RU": "Показывать счётчик"
+  },
+  "UI_LXTD_opt_meter_tip": {
+    "EN": "A small panel with the fare, distance and time. Each player can hide it from the TaxiDriver wheel.",
+    "ES": "Un panel chico con las fichas, la distancia y el tiempo. Cada jugador puede ocultarlo desde el menú circular TaxiDriver.",
+    "AR": "Un panel chico con las fichas, la distancia y el tiempo. Cada jugador puede ocultarlo desde el menú circular TaxiDriver.",
+    "RU": "Маленькая панель с ценой, расстоянием и временем. Каждый игрок может скрыть её в меню TaxiDriver."
+  },
+  "UI_LXTD_opt_key": {
+    "EN": "Open the TaxiDriver wheel",
+    "ES": "Abrir el menú circular TaxiDriver",
+    "AR": "Abrir el menú circular TaxiDriver",
+    "RU": "Открыть меню TaxiDriver"
+  },
+  "UI_LXTD_opt_key_tip": {
+    "EN": "Keyboard only. With a gamepad: D-pad down on foot, D-pad up in a vehicle, then TaxiDriver.",
+    "ES": "Solo teclado. Con mando: cruceta abajo a pie, cruceta arriba en un vehículo, y TaxiDriver.",
+    "AR": "Solo teclado. Con mando: cruceta abajo a pie, cruceta arriba en un vehículo, y TaxiDriver.",
+    "RU": "Только клавиатура. На геймпаде: крестовина вниз пешком, вверх в машине, затем TaxiDriver."
   }
 }

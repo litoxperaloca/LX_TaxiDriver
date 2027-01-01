@@ -21,6 +21,14 @@ LXTD.TOWNS = {
     { name = "West Point", x = 11654, y = 6864 },
 }
 
+-- Clases de taxi. flag y perKm son fichas; seats, los asientos que ocupa la gente del taxi ademas del chofer.
+LXTD.KINDS = {
+    common = { flag = 4, perKm = 2.5, cars = { "Base.CarTaxi", "Base.CarTaxi2" }, seats = {} },
+    gunner = { flag = 12, perKm = 4, cars = { "Base.SUV" }, seats = { 1 }, paint = true },
+    van = { flag = 20, perKm = 6, cars = { "Base.VanSeats" }, seats = { 4, 5 }, paint = true, maxSpeed = 55 },
+}
+LXTD.KIND_ORDER = { "common", "gunner", "van" }
+
 -- Valores de fabrica; LXTD_Options.lua pone los que elija el jugador.
 LXTD.cfg = {
     speed = 70,         -- km/h en calle libre
@@ -29,6 +37,9 @@ LXTD.cfg = {
     wait = 120,         -- segundos que espera
     needPower = true,   -- la radio tiene que estar prendida
     hop = true,         -- salta los cortes de calle que no puede esquivar
+    price = 100,        -- % de la tarifa; en 0 los viajes son gratis
+    meter = true,       -- el taximetro en pantalla
+    key = Keyboard and Keyboard.KEY_F7 or 65, -- abre el menu circular
 }
 
 LXTD.MAX_WALK = 80      -- a mas de esto de una calle no te pasa a buscar
@@ -43,10 +54,28 @@ function LXTD.supported() return not isClient() and not isServer() end
 
 function LXTD.text(key, ...) return getText("UI_LXTD_" .. key, ...) end
 
--- Tiles por segundo de media en un viaje.
-function LXTD.pace() return LXTD.cfg.speed / 3.6 * LXTD.AVERAGE end
+-- Velocidad de crucero de una clase de taxi, en km/h.
+function LXTD.cruise(kind) return math.min(LXTD.cfg.speed, LXTD.KINDS[kind].maxSpeed or 999) end
 
-function LXTD.seconds(tiles) return tiles / LXTD.pace() end
+-- Tiles por segundo de media en un viaje.
+function LXTD.pace(kind) return LXTD.cruise(kind) / 3.6 * LXTD.AVERAGE end
+
+function LXTD.seconds(tiles, kind) return tiles / LXTD.pace(kind) end
+
+-- Lo que se guarda con la partida: a quien no le mandan taxis (hasta que hora) y quien tiene saldo a favor.
+function LXTD.memory()
+    local data = ModData.getOrCreate("LXTD")
+    data.ban, data.credit = data.ban or {}, data.credit or {}
+    return data
+end
+
+-- Como lo llaman los menus: nombre del personaje.
+function LXTD.nameOf(player)
+    local who = player:getDescriptor()
+    return who and who:getForename() .. " " .. who:getSurname() or LXTD.text("player", tostring(player:getPlayerNum() + 1))
+end
+
+function LXTD.far(ax, ay, bx, by) return math.sqrt((ax - bx) ^ 2 + (ay - by) ^ 2) end
 
 -- "40 segundos", "3 minutos"
 function LXTD.duration(seconds)
@@ -118,6 +147,34 @@ function LXTD.bestRadio(sources)
         if not LXTD.radioProblem(source) then return source end
     end
     return sources[1]
+end
+
+-- La radio que usaria el jugador: una que lleve encima o, si no, una a mano en el mundo (y su tile).
+function LXTD.findRadio(player)
+    local carried, list = player:getInventory():getAllEvalRecurse(LXTD.isRadio), {}
+    for i = 0, carried:size() - 1 do list[#list + 1] = carried:get(i) end
+    local mine = LXTD.bestRadio(list)
+    if mine and not LXTD.radioProblem(mine) then return mine end
+    local here, around, squares = player:getSquare(), {}, {}
+    if here and not player:getVehicle() then
+        for dx = -3, 3 do
+            for dy = -3, 3 do
+                local square = getCell():getGridSquare(here:getX() + dx, here:getY() + dy, here:getZ())
+                local objects = square and square:getObjects()
+                for i = 0, objects and objects:size() - 1 or -1 do
+                    local object = objects:get(i)
+                    if instanceof(object, "IsoWorldInventoryObject") then object = object:getItem() end
+                    if LXTD.isRadio(object) then
+                        around[#around + 1] = object
+                        squares[object] = square
+                    end
+                end
+            end
+        end
+    end
+    local near = LXTD.bestRadio(around)
+    if near and (not mine or not LXTD.radioProblem(near)) then return near, squares[near] end
+    return mine
 end
 
 function LXTD.radioSound(source, player, sound)

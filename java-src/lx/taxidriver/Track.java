@@ -1,5 +1,6 @@
 package lx.taxidriver;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -81,6 +82,52 @@ final class Track {
             track.roomLeft[i] = width[i] / 2 + offset[i];
         }
         return track;
+    }
+
+    /**
+     * La ruta now hasta un poco adelante de station, seguida de la que va de ahi a target. null si la nueva arranca
+     * para atras o si no queda lugar para desviarse.
+     */
+    static List<double[]> divert(List<double[]> now, Track track, int station, double speed, RoadNet net, RoadNet.Place target) {
+        int ahead = station + 30 + (int) Math.ceil(speed * speed / 5);
+        if (ahead > track.size - 15) return null;
+        double total = 0;
+        for (int i = 1; i < now.size(); i++) total += gap(now.get(i - 1), now.get(i));
+        double step = total / track.length(), from = Math.max(0, station - 16) * step, to = ahead * step, at = 0;
+        List<double[]> path = new ArrayList<>();
+        double[] end = null;
+        for (int i = 1; i < now.size() && end == null; i++) {
+            double[] a = now.get(i - 1), b = now.get(i);
+            double length = gap(a, b);
+            if (length < 1e-9) continue;
+            if (at + length > from) {
+                if (path.isEmpty()) path.add(between(a, b, (from - at) / length));
+                if (at + length >= to) end = between(a, b, (to - at) / length);
+                path.add(end != null ? end : b);
+            }
+            at += length;
+        }
+        if (end == null) return null;
+        double dx = track.dirX[ahead], dy = track.dirY[ahead];
+        RoadNet.Place origin = net.nearest(end[0], end[1], 3);
+        List<double[]> rest = origin == null ? null : net.route(origin, target, dx, dy, 400);
+        if (rest == null) return null;
+        for (int i = 1; i < rest.size(); i++) { // ni de entrada ni en la esquina siguiente: dar la vuelta es con el auto quieto
+            double[] a = rest.get(i - 1), b = rest.get(i);
+            double length = gap(a, b);
+            if (length < 0.5) continue;
+            double nx = (b[0] - a[0]) / length, ny = (b[1] - a[1]) / length;
+            if (nx * dx + ny * dy < -0.7) return null;
+            dx = nx;
+            dy = ny;
+        }
+        path.addAll(rest.subList(1, rest.size()));
+        return path;
+    }
+
+    private static double[] between(double[] a, double[] b, double t) {
+        t = Math.max(0, Math.min(1, t));
+        return new double[] {a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, b[2] > 0 ? b[2] : a[2]};
     }
 
     private static double gap(double[] a, double[] b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }

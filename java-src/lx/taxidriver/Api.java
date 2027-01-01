@@ -11,7 +11,11 @@ import se.krka.kahlua.integration.annotations.LuaMethod;
 import se.krka.kahlua.vm.KahluaTable;
 import zombie.Lua.LuaManager;
 import zombie.ZomboidFileSystem;
+import zombie.characters.IsoZombie;
+import zombie.iso.BuildingDef;
 import zombie.iso.IsoWorld;
+import zombie.iso.LosUtil;
+import zombie.iso.RoomDef;
 import zombie.vehicles.BaseVehicle;
 
 /** Lo que usa LXTD_Trips.lua. Los numeros de taxi son de esta partida y no se guardan. */
@@ -20,6 +24,7 @@ public final class Api {
 
     private static final Random RANDOM = new Random();
     private static volatile RoadNet net;
+    private static volatile Places places;
     private static volatile String problem;
     private static Thread loader;
     private static final Map<Integer, Taxi> taxis = new HashMap<>();
@@ -29,6 +34,7 @@ public final class Api {
     @LuaMethod(name = "lxtd_load", global = true)
     public static void load() {
         net = null;
+        places = null;
         problem = null;
         taxis.clear();
         List<String> files = new ArrayList<>();
@@ -36,12 +42,30 @@ public final class Api {
             String file = "media/maps/" + dir + "/streets.xml";
             if (LuaManager.GlobalObject.fileExists(file)) files.add(ZomboidFileSystem.instance.getString(file));
         }
-        loader = new Thread(() -> read(files), "LX_TaxiDriver calles");
+        List<Places.Spot> spots = spots();
+        loader = new Thread(() -> read(files, spots), "LX_TaxiDriver calles");
         loader.setDaemon(true);
         loader.start();
     }
 
-    private static void read(List<String> files) {
+    /** Edificios con alguna habitacion que interese: una entrada por edificio y por clase de lugar. */
+    private static List<Places.Spot> spots() {
+        List<Places.Spot> spots = new ArrayList<>();
+        Map<String, String> kinds = new HashMap<>();
+        for (BuildingDef building : IsoWorld.instance.metaGrid.getBuildings()) {
+            List<String> seen = null;
+            for (RoomDef room : building.getRooms()) {
+                String kind = kinds.computeIfAbsent(room.getName(), Places::kindOf);
+                if (kind.isEmpty() || seen != null && seen.contains(kind)) continue;
+                if (seen == null) seen = new ArrayList<>(2);
+                seen.add(kind);
+                spots.add(new Places.Spot(kind, (room.getX() + room.getX2()) / 2.0, (room.getY() + room.getY2()) / 2.0));
+            }
+        }
+        return spots;
+    }
+
+    private static void read(List<String> files, List<Places.Spot> spots) {
         RoadNet roads = new RoadNet();
         String failed = null;
         for (String file : files) {
@@ -59,7 +83,10 @@ public final class Api {
             ex.printStackTrace();
         }
         if (Thread.currentThread() != loader) return; // ya empezo otra partida
-        if (roads.edgeCount() > 0) net = roads;
+        if (roads.edgeCount() > 0) {
+            net = roads;
+            places = new Places(roads, spots);
+        }
         else problem = failed != null ? failed : "el mapa no trae calles";
     }
 
@@ -96,6 +123,27 @@ public final class Api {
         return out;
     }
 
+    /**
+     * El lugar de cada clase mas cercano por calle a (x, y): tabla clase -> {x, y, tiles}. Saltea los que estan a
+     * menos de minDist, que es donde ya esta el taxi.
+     */
+    @LuaMethod(name = "lxtd_places", global = true)
+    public static KahluaTable places(double x, double y, double minDist) {
+        KahluaTable out = LuaManager.platform.newTable();
+        RoadNet roads = net;
+        Places known = places;
+        RoadNet.Place from = roads == null || known == null ? null : roads.nearest(x, y, 400);
+        if (from == null) return out;
+        for (Places.Found found : known.nearest(roads, from, minDist)) {
+            KahluaTable entry = LuaManager.platform.newTable();
+            entry.rawset("x", found.spot().x());
+            entry.rawset("y", found.spot().y());
+            entry.rawset("tiles", found.tiles());
+            out.rawset(found.spot().kind(), entry);
+        }
+        return out;
+    }
+
     private static double number(KahluaTable table, String key) { return ((Number) table.rawget(key)).doubleValue(); }
 
     /** Pide un taxi para la calle mas cercana a (x, y); sale de un punto al azar entre min y max tiles. nil si no se puede. */
@@ -109,7 +157,7 @@ public final class Api {
         if (path == null) return null;
         Taxi taxi = add();
         taxi.target = target;
-        taxi.setTrack(Track.from(path));
+        taxi.setPath(path);
         return (double) taxi.id;
     }
 
@@ -158,8 +206,16 @@ public final class Api {
         List<double[]> path = net.route(from, target, Math.sin(heading), Math.cos(heading), 60);
         if (path == null) return null;
         taxi.target = target;
-        taxi.setTrack(Track.from(path));
+        taxi.setPath(path);
         return taxi.left();
+    }
+
+    /** Cambia el destino sin frenar. false si hay que parar y pegar la vuelta: ahi va lxtd_go con el auto quieto. */
+    @LuaMethod(name = "lxtd_retarget", global = true)
+    public static boolean retarget(double id, double x, double y) {
+        Taxi taxi = taxi(id);
+        RoadNet.Place target = taxi == null || net == null ? null : net.nearest(x, y, 400);
+        return target != null && taxi.retarget(net, target);
     }
 
     /** Ruta para irse: a cualquier lado, a unos dist tiles. */
@@ -204,6 +260,13 @@ public final class Api {
         return true;
     }
 
+    /** Un asiento para el artillero o los mercenarios mientras van adentro: nadie mas se puede sentar ahi. */
+    @LuaMethod(name = "lxtd_seat", global = true)
+    public static void seat(double id, double seat, boolean taken) {
+        Taxi taxi = taxi(id);
+        if (taxi != null) taxi.crewSeat((int) seat, taken);
+    }
+
     @LuaMethod(name = "lxtd_hop", global = true)
     public static boolean hop(double id) {
         Taxi taxi = taxi(id);
@@ -222,6 +285,28 @@ public final class Api {
     public static boolean hasRoom(double id) {
         Taxi taxi = taxi(id);
         return taxi != null && Taxi.roomAround(taxi.x(), taxi.y());
+    }
+
+    /** El zombi a la vista mas cercano al taxi, o nil. La gente de Bandits usa cuerpos de zombi y no cuenta. */
+    @LuaMethod(name = "lxtd_prey", global = true)
+    public static IsoZombie prey(double id, double radius) {
+        Taxi taxi = taxi(id);
+        if (taxi == null || taxi.vehicle == null) return null;
+        IsoZombie best = null;
+        double x = taxi.x(), y = taxi.y(), bestD = radius * radius;
+        List<IsoZombie> zombies = IsoWorld.instance.currentCell.getZombieList();
+        for (int i = 0; i < zombies.size(); i++) {
+            IsoZombie zombie = zombies.get(i);
+            double dx = zombie.getX() - x, dy = zombie.getY() - y, d = dx * dx + dy * dy;
+            if (d >= bestD || Math.abs(zombie.getZ()) > 0.5F || zombie.isDead() || zombie.getCurrentSquare() == null
+                    || zombie.getVariableBoolean("Bandit") || zombie.isReanimatedForGrappleOnly()) continue;
+            LosUtil.TestResults sight = LosUtil.lineClear(IsoWorld.instance.currentCell, (int) Math.floor(x), (int) Math.floor(y), 0,
+                (int) Math.floor(zombie.getX()), (int) Math.floor(zombie.getY()), 0, false);
+            if (sight == LosUtil.TestResults.Blocked || sight == LosUtil.TestResults.ClearThroughClosedDoor) continue;
+            bestD = d;
+            best = zombie;
+        }
+        return best;
     }
 
     @LuaMethod(name = "lxtd_left", global = true)

@@ -2,6 +2,26 @@
 
 All notable changes to **LX Taxi Driver**.
 
+## v0.3.0
+
+### Added
+
+- **TaxiDriver wheel**: a radial menu with everything the taxi can do. Open it from the emote wheel, from the vehicle wheel, or with F7. What you can't do right now is greyed out and says why.
+- **New destinations**: the other players on the screen and your teammates (the taxi follows them if they move), the nearest police station, hospital, gun store and nine other kinds of place, and back to where you got in.
+- **Fares**: a taximeter counts tokens per ride and per kilometre. You pay with your things; each one is worth some tokens. Anything you overpay is kept for the next ride.
+- **Trunk**: the driver sells a gun, ammo, medicine and food from it.
+- **Three kinds of taxi**: regular, with a gunner, and a van with two mercenaries who walk to you and bring you back. The last two need Bandits 2.
+- If you don't pay, the driver warns you twice and then gets out with a double-barrelled shotgun. You can also betray him, and he is much better at it. Both need Bandits 2.
+- The taxi uses fuel. With little left, it stops and the driver pours in a jerrycan.
+- A small meter at the top of each player's screen, which each player can hide.
+- Options for the price, the meter and the key.
+
+### Changed
+
+- A new destination no longer makes the taxi stop first, unless it has to turn around.
+- The trunk belongs to the driver. What you leave on the seats is still put on the ground before he goes.
+- The driver's messages sit lower, below the radial menus.
+
 ## v0.2.0
 
 ### Added

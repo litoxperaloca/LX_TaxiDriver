@@ -1,5 +1,8 @@
 package lx.taxidriver;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import zombie.GameTime;
@@ -28,9 +31,11 @@ final class Taxi {
     final int id;
     RoadNet.Place target;
     Track track;
+    private List<double[]> path; // la ruta tal como salio de la red de calles
     double at;                 // estacion, mientras es virtual
     BaseVehicle vehicle;
     private IsoPlayer driver;
+    private final Map<Integer, IsoPlayer> crew = new HashMap<>(); // la gente del taxi que va adentro, por asiento
     private final World world = new World();
     final Pilot pilot = new Pilot(new Obstacles(world));
     private double sinceRepair;
@@ -48,10 +53,24 @@ final class Taxi {
 
     double y() { return vehicle == null ? track.y[station()] : vehicle.getY(); }
 
-    void setTrack(Track track) {
-        this.track = track;
+    void setPath(List<double[]> path) {
+        this.path = path;
+        track = Track.from(path);
         at = 0;
         if (vehicle != null) pilot.follow(track, vehicle.getX(), vehicle.getY());
+    }
+
+    /**
+     * Ruta nueva sin frenar: sigue por la de ahora lo que tarda en poder doblar y recien ahi se desvia. false si
+     * desde ese punto la ruta nueva sale para atras, o si esta maniobrando.
+     */
+    boolean retarget(RoadNet net, RoadNet.Place target) {
+        if (vehicle == null || track == null || pilot.manoeuvring()) return false;
+        List<double[]> next = Track.divert(path, track, pilot.station, Math.abs(vehicle.getCurrentSpeedKmHour()) / 3.6, net, target);
+        if (next == null) return false;
+        this.target = target;
+        setPath(next);
+        return true;
     }
 
     // ---------------------------------------------------------------- aparecer y desaparecer
@@ -128,22 +147,43 @@ final class Taxi {
 
     /** Sube al conductor. */
     private void board() {
-        if (driver == null) {
-            driver = new IsoPlayer(IsoWorld.instance.currentCell);
-            driver.setInvulnerable(true);
-            driver.setGodMod(true);
-        }
-        vehicle.setPassenger(0, driver, new Vector3f());
-        driver.setVehicle(vehicle);
-        driver.setX(vehicle.getX());
-        driver.setY(vehicle.getY());
+        if (driver == null) driver = person();
+        sit(0, driver);
+    }
+
+    private static IsoPlayer person() {
+        IsoPlayer person = new IsoPlayer(IsoWorld.instance.currentCell);
+        person.setInvulnerable(true);
+        person.setGodMod(true);
+        return person;
+    }
+
+    private void sit(int seat, IsoPlayer person) {
+        vehicle.setPassenger(seat, person, new Vector3f());
+        person.setVehicle(vehicle);
+        person.setX(vehicle.getX());
+        person.setY(vehicle.getY());
+    }
+
+    private void stand(int seat, IsoPlayer person) {
+        if (person == null) return;
+        if (vehicle.getCharacter(seat) == person) vehicle.clearPassenger(seat);
+        person.setVehicle(null);
+    }
+
+    /** Ocupa o libera un asiento para la gente del taxi, que no se ve. Si ya hay un jugador sentado, se lo deja. */
+    void crewSeat(int seat, boolean taken) {
+        if (vehicle == null || vehicle.isRemovedFromWorld() || seat <= 0 || seat >= vehicle.getMaxPassengers()) return;
+        if (!taken) stand(seat, crew.remove(seat));
+        else if (!vehicle.isSeatOccupied(seat)) sit(seat, crew.computeIfAbsent(seat, key -> person()));
     }
 
     /** Deja el auto sin conductor, como cualquier otro. */
     void leaveVehicle() {
         if (vehicle == null) return;
-        if (driver != null && vehicle.getCharacter(0) == driver) vehicle.clearPassenger(0);
-        if (driver != null) driver.setVehicle(null);
+        stand(0, driver);
+        crew.forEach(this::stand);
+        crew.clear();
         if (vehicle.getController() != null) vehicle.getController().getClientControls().reset();
         vehicle = null;
         world.self = null;
@@ -168,6 +208,14 @@ final class Taxi {
             part.getItemContainer().clear();
             part.getItemContainer().setExplored(true); // que el juego no le ponga botin
         }
+    }
+
+    /** Roces y zombis: el taxi no se rompe en el camino. La nafta si se gasta. */
+    private void repair() {
+        VehiclePart tank = vehicle.getPartById("GasTank");
+        float gas = tank == null ? 0 : tank.getContainerContentAmount();
+        vehicle.repair();
+        if (tank != null) tank.setContainerContentAmount(gas);
     }
 
     void unlock() {
@@ -196,7 +244,7 @@ final class Taxi {
         sinceRepair += dt;
         if (sinceRepair > 5) {
             sinceRepair = 0;
-            vehicle.repair(); // roces, zombis y nafta: el taxi no se queda en el camino
+            repair();
             if (upsideDown()) place(vehicle.getX(), vehicle.getY(), heading());
         }
         vehicle.getForwardVector(forward);
