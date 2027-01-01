@@ -2,6 +2,16 @@
 
 All notable changes to **LX Taxi Driver**.
 
+## v0.3.1
+
+Gets along with the companion mods. Tested only outside the game.
+
+### Fixed
+
+- The gunner no longer shoots companions from other mods that use a zombie body: Stay With Me, Girlfriend Mod, Theodore and the rest of Family Core, and A-Life. If one of them is the closest, he looks for the next real zombie.
+- F7 no longer clashes. If another mod already uses it, the wheel moves to the first free key (F8, F9, End, Home or Insert) and a message tells you which one. A key you chose yourself is never changed.
+- In the Extraction Mode hideout, the gunner and the mercenaries stay in the car. That mod removes anyone with a zombie body from there, so they vanished.
+
 ## v0.3.0
 
 ### Added

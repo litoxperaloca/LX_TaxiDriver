@@ -63,7 +63,7 @@ Anda con teclado y con mando, de 1 a 4 jugadores en una pantalla. Cada menú y c
 
 <h3><img src=".github/img/t-mando.es.svg" alt="El menú circular" width="100%"></h3>
 
-Está todo en un solo menú circular. Se abre desde el de gestos (cruceta abajo en el mando), desde el del vehículo (cruceta arriba, o V), o con **F7** en el teclado. Se elige con el stick derecho y A; B vuelve. Lo que no se puede en ese momento sale apagado y dice por qué: sin una radio, por ejemplo, no se puede llamar.
+Está todo en un solo menú circular. Se abre desde el de gestos (cruceta abajo en el mando), desde el del vehículo (cruceta arriba, o V), o con **F7** en el teclado (si otro mod ya usa esa tecla, pasa a una libre y te avisa). Se elige con el stick derecho y A; B vuelve. Lo que no se puede en ese momento sale apagado y dice por qué: sin una radio, por ejemplo, no se puede llamar.
 
 <h3><img src=".github/img/t-instalar.es.svg" alt="Instalación" width="100%"></h3>
 
