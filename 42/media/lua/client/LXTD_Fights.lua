@@ -31,8 +31,8 @@ end
 
 -- trip ya esta frenado. against: numeros de los jugadores contra los que va. Devuelve false si no hay quien pelee.
 function Fights.begin(trip, role, leader, against)
-    if not Crew.available() then return false end
     local vehicle = trip.vehicle
+    if not Crew.available() or LXTD.inRefuge(vehicle:getX(), vehicle:getY()) then return false end
     lxtd_finish(trip.id, true) -- baja la gente del taxi: el auto queda sin conductor
     vehicle:getModData().LXTD = nil
     local side, driver = Crew.turn(trip, role, leader)

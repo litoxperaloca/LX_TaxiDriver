@@ -126,10 +126,11 @@
     "UI_LXTD_deal_auto": "Auto",
     "UI_LXTD_deal_all": "All / none",
     "UI_LXTD_deal_close": "Close",
-    "UI_LXTD_opt_price": "Price of the rides (%)",
+    "UI_LXTD_opt_price": "Price of the rides (%%)",
     "UI_LXTD_opt_price_tip": "100 is the normal fare. 0: every ride is free.",
     "UI_LXTD_opt_meter": "Show the meter",
     "UI_LXTD_opt_meter_tip": "A small panel with the fare, distance and time. Each player can hide it from the TaxiDriver wheel.",
     "UI_LXTD_opt_key": "Open the TaxiDriver wheel",
-    "UI_LXTD_opt_key_tip": "Keyboard only. With a gamepad: D-pad down on foot, D-pad up in a vehicle, then TaxiDriver."
+    "UI_LXTD_opt_key_tip": "Keyboard only. With a gamepad: D-pad down on foot, D-pad up in a vehicle, then TaxiDriver. If another mod already uses this key, the wheel takes a free one and tells you.",
+    "UI_LXTD_key_moved": "%1 opens with %2, because %3 is already used by %4."
 }

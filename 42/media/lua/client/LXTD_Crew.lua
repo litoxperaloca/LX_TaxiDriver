@@ -11,6 +11,7 @@
 ]]
 
 require "LXTD_Core"
+require "LXTD_People"
 
 local Crew = {}
 LXTD.Crew = Crew
@@ -135,8 +136,9 @@ function Crew.seat(trip)
     end
 end
 
--- Bajan los que estan adentro.
+-- Bajan los que estan adentro. En el refugio de Extraction se quedan en el auto: a pie, ese mod los borra.
 function Crew.deploy(trip, mode, leader)
+    if LXTD.inRefuge(trip.vehicle:getX(), trip.vehicle:getY()) then return end
     for _, member in ipairs(trip.crew) do
         if member.body then
             member.mode = mode
@@ -188,13 +190,36 @@ end
 -- ---------------------------------------------------------------- el artillero, desde la ventanilla
 
 local rifle
+local REACH = 12
+
+local function inSight(x, y, zombie)
+    local sight = tostring(LosUtil.lineClear(getCell(), math.floor(x), math.floor(y), 0, math.floor(zombie:getX()), math.floor(zombie:getY()), 0, false))
+    return sight ~= "Blocked" and sight ~= "ClearThroughClosedDoor"
+end
+
+-- El zombi a la vista mas cercano. lxtd_prey solo saltea a la gente de Bandits: si el que encuentra es el companiero de
+-- otro mod, se busca aca al que sigue.
+local function prey(trip)
+    local first = lxtd_prey(trip.id, REACH)
+    if not first or LXTD.isZombie(first) then return first end
+    local x, y, best, pick = trip.vehicle:getX(), trip.vehicle:getY(), REACH, nil
+    local list = getCell():getZombieList()
+    for i = 0, list:size() - 1 do
+        local zombie = list:get(i)
+        local d = LXTD.far(x, y, zombie:getX(), zombie:getY())
+        if d < best and math.abs(zombie:getZ()) <= 0.5 and not zombie:isDead() and LXTD.isZombie(zombie) and inSight(x, y, zombie) then
+            best, pick = d, zombie
+        end
+    end
+    return pick
+end
 
 function Crew.shoot(trip, dt)
     local gunner = trip.crew[1]
     if trip.kind ~= "gunner" or not gunner or gunner.dead or gunner.body then return end
     trip.reload = (trip.reload or 0) - dt
     if trip.reload > 0 then return end
-    local zombie = lxtd_prey(trip.id, 12)
+    local zombie = prey(trip)
     trip.reload = zombie and ZombRandFloat(0.8, 1.5) or 0.5
     if not zombie then return end
     rifle = rifle or instanceItem("Base.AssaultRifle")

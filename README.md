@@ -9,7 +9,7 @@
 
 **English** · [Español](README.es.md) · [Русский](README.ru.md)
 
-`Project Zomboid B42.23+` · `v0.3.0` · `CC0` · [What's new](CHANGELOG.md)
+`Project Zomboid B42.23+` · `v0.3.2` · `CC0` · [What's new](CHANGELOG.md)
 
 </div>
 
@@ -63,7 +63,7 @@ Works with keyboard and gamepad, for 1 to 4 players on one screen. Each menu and
 
 <h3><img src=".github/img/t-mando.en.svg" alt="The radial menu" width="100%"></h3>
 
-Everything is in one radial menu. Open it from the emote wheel (D-pad down on a gamepad), from the vehicle wheel (D-pad up, or V), or with **F7** on the keyboard. Pick with the right stick and A; B goes back. What you can't do right now is greyed out and says why: without a radio, for instance, you can't call.
+Everything is in one radial menu. Open it from the emote wheel (D-pad down on a gamepad), from the vehicle wheel (D-pad up, or V), or with **F7** on the keyboard (if another mod already uses that key, it moves to a free one and tells you). Pick with the right stick and A; B goes back. What you can't do right now is greyed out and says why: without a radio, for instance, you can't call.
 
 <h3><img src=".github/img/t-instalar.en.svg" alt="Installing" width="100%"></h3>
 

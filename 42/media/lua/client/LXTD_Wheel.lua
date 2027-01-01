@@ -1,11 +1,12 @@
 --[[
     LX_TaxiDriver - el menu circular "TaxiDriver". Es uno propio por jugador, asi no pisa al del juego.
       - se entra desde los del juego: el de gestos (Q, o cruceta abajo) y el del vehiculo (V, o cruceta arriba)
-      - en teclado, directo con una tecla (F7, se cambia en las opciones)
+      - en teclado, directo con una tecla (F7, se cambia en las opciones; si otro mod la usa, ver LXTD_Keys)
       - con mando se elige con el stick derecho y A, o soltando la cruceta; B vuelve
 ]]
 
 require "LXTD_Actions"
+require "LXTD_Keys"
 require "ISUI/ISRadialMenu"
 require "ISUI/ISEmoteRadialMenu"
 require "Vehicles/ISUI/ISVehicleMenu"
@@ -144,14 +145,19 @@ function ISVehicleMenu.showRadialMenu(player, ...)
     menu:addSlice("TaxiDriver", icon("taxi"), Wheel.open, player)
 end
 
+LXTD.Keys.add("taxi", text("name"), LXTD.cfg)
+
 local function onKey(key)
-    if key == 0 or key ~= LXTD.cfg.key or not LXTD.Trips.ready or getGameSpeed() == 0 then return end
+    if not LXTD.Trips.ready or getGameSpeed() == 0 or not LXTD.Keys.pressed("taxi", key) then return end
     local player = getSpecificPlayer(0)
     if not player or player:isDead() then return end
     if Wheel.visible(player) then wheels[0]:undisplay() else Wheel.open(player) end
 end
 
 Events.OnKeyPressed.Add(onKey)
-Events.OnGameStart.Add(function() wheels = {} end)
+Events.OnGameStart.Add(function()
+    wheels = {}
+    LXTD.Voice.after(6, LXTD.Keys.announce)
+end)
 
 return Wheel

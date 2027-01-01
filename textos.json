@@ -762,10 +762,10 @@
     "RU": "Закрыть"
   },
   "UI_LXTD_opt_price": {
-    "EN": "Price of the rides (%)",
-    "ES": "Precio de los viajes (%)",
-    "AR": "Precio de los viajes (%)",
-    "RU": "Цена поездок (%)"
+    "EN": "Price of the rides (%%)",
+    "ES": "Precio de los viajes (%%)",
+    "AR": "Precio de los viajes (%%)",
+    "RU": "Цена поездок (%%)"
   },
   "UI_LXTD_opt_price_tip": {
     "EN": "100 is the normal fare. 0: every ride is free.",
@@ -792,9 +792,14 @@
     "RU": "Открыть меню TaxiDriver"
   },
   "UI_LXTD_opt_key_tip": {
-    "EN": "Keyboard only. With a gamepad: D-pad down on foot, D-pad up in a vehicle, then TaxiDriver.",
-    "ES": "Solo teclado. Con mando: cruceta abajo a pie, cruceta arriba en un vehículo, y TaxiDriver.",
-    "AR": "Solo teclado. Con mando: cruceta abajo a pie, cruceta arriba en un vehículo, y TaxiDriver.",
-    "RU": "Только клавиатура. На геймпаде: крестовина вниз пешком, вверх в машине, затем TaxiDriver."
+    "EN": "Keyboard only. With a gamepad: D-pad down on foot, D-pad up in a vehicle, then TaxiDriver. If another mod already uses this key, the wheel takes a free one and tells you.",
+    "ES": "Solo teclado. Con mando: cruceta abajo a pie, cruceta arriba en un vehículo, y TaxiDriver. Si otro mod ya usa esta tecla, el menú pasa a una libre y te avisa.",
+    "AR": "Solo teclado. Con mando: cruceta abajo a pie, cruceta arriba en un vehículo, y TaxiDriver. Si otro mod ya usa esta tecla, el menú pasa a una libre y te avisa.",
+    "RU": "Только клавиатура. На геймпаде: крестовина вниз пешком, вверх в машине, затем TaxiDriver. Если клавишу уже занял другой мод, меню перейдёт на свободную и сообщит об этом."
+  },
+  "UI_LXTD_key_moved": {
+    "EN": "%1 opens with %2, because %3 is already used by %4.",
+    "ES": "%1 se abre con %2, porque %3 ya la usa %4.",
+    "RU": "%1 открывается клавишей %2: клавишу %3 уже использует %4."
   }
 }

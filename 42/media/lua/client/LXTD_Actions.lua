@@ -6,7 +6,7 @@
 
 require "LXTD_Core"
 require "LXTD_Trips"
-require "TimedActions/ISWalkToTimedAction"
+require "TimedActions/WalkToTimedAction"
 
 local Actions = {}
 LXTD.Actions = Actions

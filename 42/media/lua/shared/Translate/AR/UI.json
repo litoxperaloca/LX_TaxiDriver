@@ -126,10 +126,11 @@
     "UI_LXTD_deal_auto": "Elegir solo",
     "UI_LXTD_deal_all": "Todo / nada",
     "UI_LXTD_deal_close": "Salir",
-    "UI_LXTD_opt_price": "Precio de los viajes (%)",
+    "UI_LXTD_opt_price": "Precio de los viajes (%%)",
     "UI_LXTD_opt_price_tip": "100 es la tarifa normal. En 0, todos los viajes son gratis.",
     "UI_LXTD_opt_meter": "Mostrar el taxímetro",
     "UI_LXTD_opt_meter_tip": "Un panel chico con las fichas, la distancia y el tiempo. Cada jugador puede ocultarlo desde el menú circular TaxiDriver.",
     "UI_LXTD_opt_key": "Abrir el menú circular TaxiDriver",
-    "UI_LXTD_opt_key_tip": "Solo teclado. Con mando: cruceta abajo a pie, cruceta arriba en un vehículo, y TaxiDriver."
+    "UI_LXTD_opt_key_tip": "Solo teclado. Con mando: cruceta abajo a pie, cruceta arriba en un vehículo, y TaxiDriver. Si otro mod ya usa esta tecla, el menú pasa a una libre y te avisa.",
+    "UI_LXTD_key_moved": "%1 se abre con %2, porque %3 ya la usa %4."
 }
